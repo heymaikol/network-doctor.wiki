@@ -124,14 +124,44 @@ fail the build otherwise, which is the mechanism working, not an obstacle.
 
 ## Keeping this wiki honest
 
-Because nothing tests these pages, they carry risk that repository documentation
-does not. Two habits keep it small:
+Most of a wiki is explanation, and nothing can test explanation. Two habits keep
+the untestable part small:
 
 1. **Link, do not copy.** Every exact value should be one click from its tested
    source.
 2. **Prefer statements that survive change.** *"The row never falls back to port
    53"* is a design invariant. *"The default timeout is 4 seconds"* is a value that
    will move, so point at `netdoc --help` instead.
+
+### Quoting what netdoc prints
+
+Sentences netdoc actually prints are the exception, and those are checked. Put
+`<!-- netdoc-output -->` immediately before the quotation:
+
+```markdown
+<!-- netdoc-output -->
+*"Online via the environment proxy: direct egress is blocked (proxy-only
+network)."*
+```
+
+`cmd/docsite` reads the strings `internal/diagnostic/diagnosis.go` builds, which
+is the file that decides every summary and verdict detail netdoc prints, and
+fails the site build when a marked quotation is not one of them. That runs on
+every push and on the `gollum` trigger, so editing a page in the browser checks
+it too. Markdown
+line wrapping is not significant. A `…` inside the quotation stands for text left
+out, either a hostname netdoc interpolates or a clause the point does not need,
+so quote the part that has to stay true and elide the rest.
+
+The check runs in the other direction as well: an unmarked quotation long enough
+to be netdoc's own text also fails, so a verified sentence cannot be quietly
+demoted to prose by deleting one line.
+
+Deliberately outside the contract, because neither is what the program prints:
+the sketched row blocks in
+[Understanding Your Diagnosis](Understanding-Your-Diagnosis), which use invented
+hostnames and no colour, and fenced blocks generally, which hold commands to type
+rather than output to expect.
 
 If you find this wiki disagreeing with the repository, **the repository is
 right**, and the wiki has a bug worth an issue.

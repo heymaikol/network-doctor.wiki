@@ -57,6 +57,7 @@ finding sitting beside it. Look for the `!` rows.
 
 Common shapes, and what each actually means:
 
+<!-- netdoc-output -->
 **"Online via the environment proxy: direct egress is blocked (proxy-only
 network)."**
 Your machine has no direct route out; the configured `HTTPS_PROXY`/`ALL_PROXY`
@@ -64,13 +65,15 @@ does. This is normal on many corporate networks. The action is to make sure the
 tool that is failing actually honours the proxy environment variables; many do
 not.
 
+<!-- netdoc-output -->
 **"…the configured environment proxy check failed, so apps that use the proxy
-will fail."**
+will fail…"**
 The mirror image. Direct egress is fine, but your proxy configuration is broken.
 Anything that respects `HTTPS_PROXY` will fail while `curl --noproxy '*'` works.
 Check the proxy variables for a stale host, a dead port, or a `NO_PROXY` that no
 longer covers what it should.
 
+<!-- netdoc-output -->
 **"…the QUIC handshake over UDP/443 failed. Applications can fall back to TCP,
 which may feel slower."**
 TCP/443 works, UDP/443 does not. Something on the path filters QUIC. Browsers
@@ -80,13 +83,17 @@ outage. Worth reporting to whoever runs the firewall; not worth an incident.
 **Encrypted DNS unavailable while plaintext DNS works.**
 Ordinary port-53 DNS resolves, but neither DoH nor DoT completed a verified
 exchange. This is the shape of *"my terminal resolves fine but my browser
-cannot"*, because modern browsers try encrypted DNS first. Network Doctor
-deliberately says no more than "the resolver may be unavailable, or the network
-may be blocking or interfering with DoH/DoT", since the probes can show that one
-transport worked and the other did not, but not that anybody intended it.
+cannot"*, because modern browsers try encrypted DNS first. The probes can show
+that one transport worked and the other did not, but not that anybody intended
+it, so Network Doctor deliberately says no more than this:
 
+<!-- netdoc-output -->
+*"The resolver may be unavailable, or the network may be blocking or interfering
+with DoH/DoT."*
+
+<!-- netdoc-output -->
 **"…system DNS and public DNS disagree; split DNS or filtering may be
-intentional."**
+intentional…"**
 Your resolver and the public second opinion returned different addresses. On a
 VPN or a corporate network this is usually *correct and deliberate* (split-horizon
 DNS). It is reported as a Warn precisely because it is not automatically wrong.
@@ -131,17 +138,26 @@ means anything.
 
 **Are you behind a captive portal?** This is checked *first*, ahead of everything
 else, and for good reason: behind a portal every layer below is answering for the
-portal, so nothing further down the stack means what it says. If you see *"Behind
-a captive portal: traffic is intercepted until you sign in"*, sign in first and
-rerun. The row includes the sign-in URL when the response supplied a valid one
-(the app displays it but never opens it).
+portal, so nothing further down the stack means what it says. The summary says
+so before it says anything else:
+
+<!-- netdoc-output -->
+*"Behind a captive portal: traffic is intercepted until you sign in to the
+network."*
+
+Sign in first and rerun. The row includes the sign-in URL when the response
+supplied a valid one (the app displays it but never opens it).
 
 **Is direct egress dead but the proxy alive?** Then it is a proxy-only network;
 see `degraded` above.
 
-**Is nothing reachable at all?** *"neither it nor the general internet is
-reachable: local egress problem."* Look at your default route (`i` in the
-toolbox), your gateway, and your Wi-Fi association.
+**Is nothing reachable at all?** The summary is:
+
+<!-- netdoc-output -->
+*"…neither it nor the general internet is reachable: local egress problem."*
+
+Look at your default route (`i` in the toolbox), your gateway, and your Wi-Fi
+association.
 
 **Does TCP connect and then everything stalls?** Check the **Path MTU** row. If
 it warns that a 24 KiB write went unacknowledged *and* a protocol check timed
@@ -174,8 +190,12 @@ not working.
 | **HTTP** (on a TLS target) | HTTPS works but the plain `:80` endpoint does not. | The redirect endpoint is blocked or not served. Often harmless. |
 | **SSH / SMTP banner** | TCP is accepted, the banner check failed. | Service not actually running on that port, or refusing before it speaks. |
 
-A **Warn** on a banner row, "accepts TCP but sent no service banner", is not a
-failure. Some services legitimately wait for the client to speak first.
+A **Warn** on a banner row is not a failure:
+
+<!-- netdoc-output -->
+*"…accepts TCP but sent no service banner."*
+
+Some services legitimately wait for the client to speak first.
 
 For TLS specifically, `--json` gives you a stable `cause` so you do not have to
 parse prose: `certificate_expired`, `certificate_not_yet_valid`,
@@ -211,10 +231,14 @@ Both of these are "I cannot reach the service." They have opposite fixes.
 ```
 
 Direct egress passed. So the network demonstrably works, and this one host does
-not answer. Verdict: **`service`**. Summary: *"…is unreachable though DNS and the
-general internet work: remote port closed, firewall, or VPN routing."* Stop
-debugging your laptop; go ask whoever runs the service, or check whether your VPN
-covers that subnet.
+not answer. Verdict: **`service`**, from:
+
+<!-- netdoc-output -->
+*"…is unreachable though DNS and the general internet work: remote port closed,
+firewall, or VPN routing."*
+
+Stop debugging your laptop; go ask whoever runs the service, or check whether
+your VPN covers that subnet.
 
 **Case B**
 
@@ -226,10 +250,14 @@ covers that subnet.
 ```
 
 Egress failed too. The name resolved (a cached or local answer will do that), but
-nothing is reachable. Verdict: **`network`**, from *"resolves but neither it nor the
-general internet is reachable: local egress problem."* Network Doctor
-deliberately does **not** say the service is down, because it never got far
-enough to know.
+nothing is reachable. Verdict: **`network`**, from:
+
+<!-- netdoc-output -->
+*"…resolves but neither it nor the general internet is reachable: local egress
+problem."*
+
+Network Doctor deliberately does **not** say the service is down, because it
+never got far enough to know.
 
 The only difference between the two is one independent row. That is the whole
 reason the egress branch does not depend on DNS.
