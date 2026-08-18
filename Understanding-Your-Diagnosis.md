@@ -3,7 +3,7 @@
 You ran `netdoc`, you have rows and a summary. This page turns that into a next
 action.
 
-The single most useful field is the **verdict** — the summary expressed as one
+The single most useful field is the **verdict**, the summary expressed as one
 machine-readable word. It answers the question a person on a call-out actually
 asks: *is my network broken, or is theirs?*
 
@@ -14,22 +14,24 @@ asks: *is my network broken, or is theirs?*
 | `ok` | Every check passed. | Nobody's |
 | `degraded` | Everything you asked for works, but some rung is impaired. | Usually nobody's, yet |
 | `dns` | The name did not resolve. | Resolver / config |
-| `network` | **The path is unavailable** — link down, no egress, or the target unreachable with nothing else proving the network usable. | Yours (or the path) |
+| `network` | **The path is unavailable**: link down, no egress, or the target unreachable with nothing else proving the network usable. | Yours (or the path) |
 | `service` | **The path works, the far end does not.** | Theirs |
-| `incomplete` | A check has no result; the chain did not finish. | Neither — rerun |
+| `incomplete` | A check has no result; the chain did not finish. | Neither, so rerun |
 
 In a `--json` run this is the `verdict` field, beside the human `summary`. In the
 TUI it is the sentence under the rows.
 
 > **The `network` / `service` split is decided by evidence, never by guesswork.**
 > An unreachable target is blamed on the service only when *direct egress
-> independently succeeded* — that is, only when there is proof your network
+> independently succeeded*, that is, only when there is proof your network
 > works. With no working egress to compare against, the verdict is `network`,
 > because accusing a host you never reached would be a guess.
 
 ---
 
-## `ok` — everything passed
+<a name="ok--everything-passed"></a>
+
+## `ok`: everything passed
 
 Nothing to do. If you are still seeing a problem, the fault is above the layers
 Network Doctor probes: application configuration, authentication, a specific URL
@@ -45,7 +47,9 @@ Two things worth trying before you conclude that:
 
 ---
 
-## `degraded` — it works, but something is impaired
+<a name="degraded--it-works-but-something-is-impaired"></a>
+
+## `degraded`: it works, but something is impaired
 
 This is the verdict people most often ignore and should not. It means the
 diagnosis found nothing broken *for what you asked for*, but there is a real
@@ -53,11 +57,11 @@ finding sitting beside it. Look for the `!` rows.
 
 Common shapes, and what each actually means:
 
-**"Online via the environment proxy — direct egress is blocked (proxy-only
+**"Online via the environment proxy: direct egress is blocked (proxy-only
 network)."**
 Your machine has no direct route out; the configured `HTTPS_PROXY`/`ALL_PROXY`
 does. This is normal on many corporate networks. The action is to make sure the
-tool that is failing actually honours the proxy environment variables — many do
+tool that is failing actually honours the proxy environment variables; many do
 not.
 
 **"…the configured environment proxy check failed, so apps that use the proxy
@@ -67,7 +71,7 @@ Anything that respects `HTTPS_PROXY` will fail while `curl --noproxy '*'` works.
 Check the proxy variables for a stale host, a dead port, or a `NO_PROXY` that no
 longer covers what it should.
 
-**"…the QUIC handshake over UDP/443 failed — applications can fall back to TCP,
+**"…the QUIC handshake over UDP/443 failed. Applications can fall back to TCP,
 which may feel slower."**
 TCP/443 works, UDP/443 does not. Something on the path filters QUIC. Browsers
 fall back to TCP automatically, so the symptom is slow page starts rather than an
@@ -78,10 +82,10 @@ Ordinary port-53 DNS resolves, but neither DoH nor DoT completed a verified
 exchange. This is the shape of *"my terminal resolves fine but my browser
 cannot"*, because modern browsers try encrypted DNS first. Network Doctor
 deliberately says no more than "the resolver may be unavailable, or the network
-may be blocking or interfering with DoH/DoT" — the probes can show that one
+may be blocking or interfering with DoH/DoT", since the probes can show that one
 transport worked and the other did not, but not that anybody intended it.
 
-**"…system DNS and public DNS disagree — split DNS or filtering may be
+**"…system DNS and public DNS disagree; split DNS or filtering may be
 intentional."**
 Your resolver and the public second opinion returned different addresses. On a
 VPN or a corporate network this is usually *correct and deliberate* (split-horizon
@@ -95,7 +99,9 @@ when the thing you are debugging is IPv6-only.
 
 ---
 
-## `dns` — the name did not resolve
+<a name="dns--the-name-did-not-resolve"></a>
+
+## `dns`: the name did not resolve
 
 Look at which DNS rows failed, because they point at different fixes.
 
@@ -103,7 +109,7 @@ Look at which DNS rows failed, because they point at different fixes.
 |---|---|---|
 | System DNS fails, **public DNS resolves the name** | Your configured resolver is failing or filtering. | Check `/etc/resolv.conf`, your VPN's pushed resolver, a DNS filter or ad-blocker, or a stub resolver that has stopped. |
 | **Both** report no A/AAAA records | The name genuinely has no records. | Check the spelling; check whether the record was actually published. |
-| System DNS fails, public DNS unreachable too | Often not really a DNS problem. | Look at the egress rows first — if there is no egress, DNS failing is a symptom, not the cause. |
+| System DNS fails, public DNS unreachable too | Often not really a DNS problem. | Look at the egress rows first, because if there is no egress, DNS failing is a symptom, not the cause. |
 
 That last row is why the verdict logic checks egress before blaming DNS: without
 working egress, a DNS failure is downstream of the outage.
@@ -113,7 +119,9 @@ resolver actually said.
 
 ---
 
-## `network` — the path is unavailable
+<a name="network--the-path-is-unavailable"></a>
+
+## `network`: the path is unavailable
 
 Something between you and the target is not carrying traffic. Work down the
 branches, because they narrow it fast.
@@ -124,15 +132,15 @@ means anything.
 **Are you behind a captive portal?** This is checked *first*, ahead of everything
 else, and for good reason: behind a portal every layer below is answering for the
 portal, so nothing further down the stack means what it says. If you see *"Behind
-a captive portal — traffic is intercepted until you sign in"*, sign in first and
+a captive portal: traffic is intercepted until you sign in"*, sign in first and
 rerun. The row includes the sign-in URL when the response supplied a valid one
 (the app displays it but never opens it).
 
-**Is direct egress dead but the proxy alive?** Then it is a proxy-only network —
+**Is direct egress dead but the proxy alive?** Then it is a proxy-only network;
 see `degraded` above.
 
 **Is nothing reachable at all?** *"neither it nor the general internet is
-reachable — local egress problem."* Look at your default route (`i` in the
+reachable: local egress problem."* Look at your default route (`i` in the
 toolbox), your gateway, and your Wi-Fi association.
 
 **Does TCP connect and then everything stalls?** Check the **Path MTU** row. If
@@ -140,7 +148,7 @@ it warns that a 24 KiB write went unacknowledged *and* a protocol check timed
 out, the verdict names a probable MTU black hole. This is the tunnel/VPN/PPPoE
 fault described in
 [How Network Doctor Works](How-Network-Doctor-Works#path-mtu-without-root). The
-fix is almost always to lower the MSS or MTU on the tunnel interface — the row
+fix is almost always to lower the MSS or MTU on the tunnel interface, and the row
 suggests the experiment.
 
 On Linux, a failed direct-egress row may carry a structured cause that names the
@@ -150,7 +158,9 @@ under `cause`.
 
 ---
 
-## `service` — the path works, the far end does not
+<a name="service--the-path-works-the-far-end-does-not"></a>
+
+## `service`: the path works, the far end does not
 
 This is the verdict that lets you stop debugging your own machine. The general
 internet was independently proven reachable, and this specific target still is
@@ -164,7 +174,7 @@ not working.
 | **HTTP** (on a TLS target) | HTTPS works but the plain `:80` endpoint does not. | The redirect endpoint is blocked or not served. Often harmless. |
 | **SSH / SMTP banner** | TCP is accepted, the banner check failed. | Service not actually running on that port, or refusing before it speaks. |
 
-A **Warn** on a banner row — "accepts TCP but sent no service banner" — is not a
+A **Warn** on a banner row, "accepts TCP but sent no service banner", is not a
 failure. Some services legitimately wait for the client to speak first.
 
 For TLS specifically, `--json` gives you a stable `cause` so you do not have to
@@ -177,10 +187,12 @@ section.
 
 ---
 
-## `incomplete` — the chain did not finish
+<a name="incomplete--the-chain-did-not-finish"></a>
+
+## `incomplete`: the chain did not finish
 
 A probe has no result. You quit before it finished, or the run was interrupted.
-Rerun it. If it happens repeatedly, that is worth an issue — include a `--json`
+Rerun it. If it happens repeatedly, that is worth an issue; include a `--json`
 run.
 
 ---
@@ -200,7 +212,7 @@ Both of these are "I cannot reach the service." They have opposite fixes.
 
 Direct egress passed. So the network demonstrably works, and this one host does
 not answer. Verdict: **`service`**. Summary: *"…is unreachable though DNS and the
-general internet work — remote port closed, firewall, or VPN routing."* Stop
+general internet work: remote port closed, firewall, or VPN routing."* Stop
 debugging your laptop; go ask whoever runs the service, or check whether your VPN
 covers that subnet.
 
@@ -214,8 +226,8 @@ covers that subnet.
 ```
 
 Egress failed too. The name resolved (a cached or local answer will do that), but
-nothing is reachable. Verdict: **`network`** — *"resolves but neither it nor the
-general internet is reachable — local egress problem."* Network Doctor
+nothing is reachable. Verdict: **`network`**, from *"resolves but neither it nor the
+general internet is reachable: local egress problem."* Network Doctor
 deliberately does **not** say the service is down, because it never got far
 enough to know.
 
@@ -227,7 +239,7 @@ reason the egress branch does not depend on DNS.
 ## Getting proof
 
 A verdict is a conclusion; the drill-down tools give you the artefact. Press the
-hotkey for the tool you would have reached for anyway — `t` for traceroute, `c`
+hotkey for the tool you would have reached for anyway: `t` for traceroute, `c`
 for `curl` (or a protocol-appropriate handshake probe on SSH/SMTP targets), `m`
 for `mtr`/`pathping`, `i` for the route table, `s` for sockets. Jobs stream, run
 concurrently, and `tab` switches between them.
@@ -239,8 +251,8 @@ concurrently, and `tab` switches between them.
 
 ## Where next
 
-- [How Network Doctor Works](How-Network-Doctor-Works) — why the rows are
+- [How Network Doctor Works](How-Network-Doctor-Works): why the rows are
   arranged this way.
-- [Troubleshooting and FAQ](Troubleshooting-and-FAQ) — rows that behave in
+- [Troubleshooting and FAQ](Troubleshooting-and-FAQ): rows that behave in
   surprising ways.
-- [Challenge Mode](Challenge-Mode) — practise this on faults with known answers.
+- [Challenge Mode](Challenge-Mode): practise this on faults with known answers.

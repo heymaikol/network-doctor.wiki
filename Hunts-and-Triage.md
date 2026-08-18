@@ -3,8 +3,8 @@
 A scenario tests a fault somebody thought of. A **hunt** looks for the ones nobody
 thought of.
 
-`netdoc-sim hunt` takes a known-good control scenario and mutates it —
-deterministically, from a seed — then runs the ordinary simulation lifecycle on
+`netdoc-sim hunt` takes a known-good control scenario and mutates it
+deterministically, from a seed, then runs the ordinary simulation lifecycle on
 each generated case and asks whether Network Doctor recognised what the simulator
 can prove it did.
 
@@ -30,7 +30,7 @@ base scenarios and the mutation registry live in
 
 Every case report carries the generator version, the root and case seeds, the
 materialised mutations, and a case fingerprint. **Keep the seed, the case number,
-the generator version, and the reproduction command with any failure report** —
+the generator version, and the reproduction command with any failure report**;
 without them the finding is not reproducible and cannot be acted on.
 
 Findings use *semantic* diagnosis fingerprints: they exclude prose and incidental
@@ -49,7 +49,7 @@ precisely.
 > fail."
 
 The oracle is that contract in code, and it runs on a vocabulary of *network
-conditions* — domain facts such as "IPv4 internet reachability lost", "the target
+conditions*, domain facts such as "IPv4 internet reachability lost", "the target
 served an expired TLS certificate", "the proxy refused its CONNECT destination",
 "QUIC datagrams dropped on UDP/443".
 
@@ -66,7 +66,7 @@ refused, the CONNECT a proxy actually declined, the kernel counter that actually
 matched a packet, or the client's own dial of a controlled endpoint.
 
 **On the `recognized` side**, recognition is expressed over `netdoc`'s stable
-*cause vocabulary* and its structured per-family verdicts — **not** over probe
+*cause vocabulary* and its structured per-family verdicts, **not** over probe
 IDs. That is deliberate and load-bearing: a probe that is renamed, split, or
 merged without changing what the user is told leaves the oracle correct.
 
@@ -74,7 +74,7 @@ merged without changing what the user is told leaves the oracle correct.
 
 An expired certificate reported as a generic handshake failure, a refused
 destination reported as an unreachable proxy, and any unrelated failing row are
-**all misses** — because each one sends the user somewhere else. A cause on a
+**all misses**, because each one sends the user somewhere else. A cause on a
 *passing* row is context, not recognition.
 
 That strictness is the point. A generic "the run failed somehow" comparison would
@@ -86,16 +86,16 @@ exactly the bug class a hunt exists to find.
 Two observed faults imply **no** condition, because `netdoc` reports no failure
 for either *by design*:
 
-- An HTTP error status — a working service answering.
-- An invalid DoH response while DoT still resolves — encrypted DNS working.
+- An HTTP error status, which is a working service answering.
+- An invalid DoH response while DoT still resolves, which is encrypted DNS working.
 
 A control scenario pins both down. Adding an expectation there would invent a
 contract the probes never made.
 
 Reconciliation also runs only on stable paths, on the final client diagnosis.
 Unknown or unavailable address families, persistent netem, and actual timed path
-impairments are not treated as a final-state oracle. The opposite direction — the
-simulator reached a family the diagnosis calls unreachable — is reported as a
+impairments are not treated as a final-state oracle. The opposite direction, where the
+simulator reached a family the diagnosis calls unreachable, is reported as a
 *diagnostic contradiction* rather than as a false negative, because it is a
 different kind of problem.
 
@@ -105,7 +105,7 @@ The mutation registry is **versioned**, and the reason is worth understanding
 before you add an operator.
 
 Selection draws from a permutation of the applicable operators. So adding one
-operator — or reordering the list — changes which mutation *every existing case
+operator, or reordering the list, changes which mutation *every existing case
 number* lands on, repointing cases that published artefacts already name.
 
 The rules that follow from that:
@@ -128,15 +128,15 @@ to be structured rather than inferred.
 can be established from reachability alone. So there are two different readings of
 the routing state:
 
-- *"Where does this destination go?"* — route evidence for a specific
+- *"Where does this destination go?"*: route evidence for a specific
   destination.
-- *"What routes exist at all?"* — the route **table**, read with `ip route show`
+- *"What routes exist at all?"*: the route **table**, read with `ip route show`
   from inside the node at the end of the run, recorded for every family the node
   has an address in.
 
 An **empty** route list is therefore the positive statement *"the table was read
 and held nothing"*, which is what "no default route" needs. A **missing** record
-means nobody looked — which establishes nothing at all. Those are not the same,
+means nobody looked, which establishes nothing at all. Those are not the same,
 and collapsing them would let a measurement that never ran masquerade as a finding.
 
 "Wrong default route" needs one thing more, because a default that goes nowhere
@@ -147,7 +147,7 @@ only the *choice* of default changed.
 
 **Two more families are about a port**, and they are each other's negative. The
 simulator records the *outcome* of its own dial rather than only whether it
-worked, because a reset and a timeout are different faults with different fixes —
+worked, because a reset and a timeout are different faults with different fixes,
 and the dialling end is the only place that difference is visible. "Connection
 refused" requires the dial to have been refused **and** no drop counter to have
 matched; "TCP port blocked" requires the opposite of both. Neither can be
@@ -172,7 +172,7 @@ does not reproduce, and filing those would poison the issue tracker.
 
 `--create` is the only mode that writes to GitHub. It uses the configured `gh`
 client, suppresses duplicates by stable fingerprint, and treats a failed hunt,
-reproduction, parse, or `gh` call as an **error** rather than as a clean result —
+reproduction, parse, or `gh` call as an **error** rather than as a clean result,
 so a broken pipeline cannot report "nothing found."
 
 The fixed baselines and their seeds are authoritative in
@@ -197,8 +197,8 @@ Bash/`pipefail` behaviour preserved.
 
 ## Relationship to Challenge Mode
 
-Challenge Mode **adds no fault model.** A challenge id resolves — deterministically,
-with no state on disk — to a hunt base scenario and a hunt case number, and the
+Challenge Mode **adds no fault model.** A challenge id resolves, deterministically and
+with no state on disk, to a hunt base scenario and a hunt case number, and the
 case is materialised by the ordinary hunt generator with a maximum of one
 mutation.
 
@@ -214,8 +214,8 @@ contract, the difficulty metadata, and the match-up. See
 
 ## Where next
 
-- [Challenge Mode](Challenge-Mode) — the same pipeline with a human contestant.
-- [Simulator Overview](Simulator-Overview) — scenarios, runs, and the backend.
-- [Architecture](Architecture) — where the oracle sits in the codebase.
+- [Challenge Mode](Challenge-Mode): the same pipeline with a human contestant.
+- [Simulator Overview](Simulator-Overview): scenarios, runs, and the backend.
+- [Architecture](Architecture): where the oracle sits in the codebase.
 - [`docs/simulation.md`](https://github.com/heymaikol/network-doctor/blob/main/docs/simulation.md#deterministic-bug-hunts)
-  — the authoritative reference.
+  is the authoritative reference.

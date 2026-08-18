@@ -15,7 +15,7 @@ Participation is governed by the
 - Include the output of `netdoc --version`.
 - Include your OS, architecture, install method, target form, and the smallest
   sequence that reproduces the problem.
-- A `netdoc --json` run is usually the single most useful attachment —
+- A `netdoc --json` run is usually the single most useful attachment, and
   `failed_stage` alone often routes the report.
 
 > **Review what you paste.** Reports and command output may contain internal
@@ -28,7 +28,7 @@ not a public issue.
 ## Setting up
 
 Network Doctor requires the Go version declared in `go.mod`. There is nothing
-else to install — every tool in the validation gate runs through `go run` at the
+else to install: every tool in the validation gate runs through `go run` at the
 version CI uses.
 
 ```sh
@@ -53,18 +53,18 @@ CGO_ENABLED=0 go build -o netdoc-sim ./cmd/netdoc-sim
 | Package | Owns |
 |---|---|
 | `main.go` | CLI arguments, process I/O, application startup |
-| `internal/diagnostic` | Target parsing, native probes, per-OS route/SSID lookups, verdict logic — **no terminal presentation** |
+| `internal/diagnostic` | Target parsing, native probes, per-OS route/SSID lookups, verdict logic, with **no terminal presentation** |
 | `internal/ui` | Bubble Tea state, rendering, tool jobs |
 | `internal/report` | The stable JSON report shape |
 | `internal/textsafe` | Sanitises untrusted remote and subprocess text |
-| `internal/simulation` + `cmd/netdoc-sim` | Virtual networks for testing the engine — **nothing here ships in `netdoc`** |
+| `internal/simulation` + `cmd/netdoc-sim` | Virtual networks for testing the engine, and **nothing here ships in `netdoc`** |
 
 The rule: **network semantics go in `diagnostic`, interaction and rendering go in
 `ui`.** The UI depends on diagnostics; diagnostics never depend on the UI. The
 simulator depends on `diagnostic` for probe IDs and target parsing, and on nothing
 in `ui`.
 
-This is enforced by `architecture_test.go`, not just documented — see
+This is enforced by `architecture_test.go`, not just documented; see
 [Architecture](Architecture#package-layering).
 
 Other standing rules:
@@ -74,14 +74,14 @@ Other standing rules:
 - Pass commands as **argument slices**, never shell strings.
 - Never interpolate a target into a shell.
 - No automatic privilege escalation, and no rewriting the user's config.
-- Release builds are `CGO_ENABLED=0` — **do not add cgo dependencies.**
+- Release builds are `CGO_ENABLED=0`, so **do not add cgo dependencies.**
 
 ## The validation gate
 
 Run the complete gate before submitting. The authoritative, copy-pasteable list
 is the README's
-[Tests section](https://github.com/heymaikol/network-doctor/blob/main/README.md#tests)
-— it pins exact tool versions, and it is what the `gate` skill and CI both point
+[Tests section](https://github.com/heymaikol/network-doctor/blob/main/README.md#tests):
+it pins exact tool versions, and it is what the `gate` skill and CI both point
 at. Do not work from a copy.
 
 What it covers, and why each part is there:
@@ -109,7 +109,7 @@ Race, fuzz, and namespace checks run only on Linux in CI.
 | `internal/textsafe` | The `FuzzSanitize` target |
 | Target parsing or the encrypted-DNS response verifier | The corresponding fuzz target |
 | The `Dockerfile` or the image's release job | Build the image and run the `container` tagged tests (needs Docker or Podman, which is why it is not in the base gate) |
-| A fixed probe endpoint in `internal/diagnostic` | `netdoc-sim run healthy` — the [canary](Simulator-Overview#the-healthy-canary) |
+| A fixed probe endpoint in `internal/diagnostic` | `netdoc-sim run healthy`, the [canary](Simulator-Overview#the-healthy-canary) |
 | A man page's documented behaviour | Update its `.TH` date to that change's date |
 
 Test hygiene: ordinary tests stay **deterministic, rootless, and offline**.
@@ -130,7 +130,7 @@ switches every later `go build` and `go test` in the clone to `-mod=vendor`**,
 resolving dependencies from that snapshot instead of `go.mod`. A stale `dist/`
 also aborts the next GoReleaser run, which requires it empty.
 
-Prefer that explicit list over `git clean -Xdf` — everything above is ignored, but
+Prefer that explicit list over `git clean -Xdf`: everything above is ignored, but
 so are editor and tool settings, which `git clean` would delete too.
 
 ## Pull requests
@@ -149,7 +149,7 @@ A good PR description states:
 For TUI layout changes, include a screenshot or terminal capture.
 
 Commit subjects are short, simple, and imperative. The project deliberately does
-**not** use Conventional Commit type or scope prefixes — `Add Star History chart`,
+**not** use Conventional Commit type or scope prefixes, so `Add Star History chart`,
 never `docs: add star history chart`.
 
 ## Adding a scenario
@@ -170,7 +170,7 @@ The workflow, in short:
 
 Remember the maintenance scope: a fault model or scenario is added for a real bug,
 a diagnostic blind spot, a reproducible field condition, a regression, or an
-identified missing network behaviour — [not for general simulator
+identified missing network behaviour, [not for general simulator
 expansion](Simulator-Overview#maintenance-scope).
 
 The full authoring reference, including fault semantics and the expectation
@@ -181,7 +181,7 @@ schema, is in
 
 Before writing documentation, check [Documentation Map](Documentation-Map). The
 short version: if correctness depends on the documentation changing in the **same
-commit** as the code, it belongs in the repository — and several surfaces are
+commit** as the code, it belongs in the repository, and several surfaces are
 tested for exact agreement with the real binary, so a flag added without updating
 the man page and all six completion files will fail the build.
 
@@ -190,6 +190,6 @@ tests unless it exposes a reason to verify namespace behaviour.
 
 ## Where next
 
-- [Architecture](Architecture) — package boundaries and data flow.
-- [Documentation Map](Documentation-Map) — where documentation belongs.
-- [Simulator Overview](Simulator-Overview) — the testing infrastructure.
+- [Architecture](Architecture): package boundaries and data flow.
+- [Documentation Map](Documentation-Map): where documentation belongs.
+- [Simulator Overview](Simulator-Overview): the testing infrastructure.

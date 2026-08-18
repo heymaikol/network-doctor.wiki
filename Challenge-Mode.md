@@ -12,7 +12,7 @@ against the same evidence.
 
 ## Playing your first one
 
-**On macOS, Windows, or Linux**, one container image is the whole install — no
+**On macOS, Windows, or Linux**, one container image is the whole install: no
 clone, no Go toolchain, no namespace knowledge, and nothing on your real network
 is touched. The exact image name and run flags are in the README's
 [Challenge Mode section](https://github.com/heymaikol/network-doctor/blob/main/README.md#think-you-can-beat-network-doctor)
@@ -43,7 +43,7 @@ networks.
 1. **The briefing.** Names the machine you are standing on and the host you were
    asked about.
 2. **The shell.** You land inside the broken machine. Use `ping`, `dig`, `curl`,
-   `ip route`, `ss`, `traceroute`, `nc` — whatever you would reach for on a real
+   `ip route`, `ss`, `traceroute`, `nc`, whatever you would reach for on a real
    call-out.
 3. **The menu.** Type `exit` in the shell to reach it. Pick your diagnosis by
    number or type it by name. `b` reprints the briefing, `s` returns to the
@@ -63,7 +63,7 @@ nothing about it can reach public DNS or the internet.
 In the shell it is also in the environment, as `$NETDOC_CHALLENGE_TARGET` and
 `$NETDOC_CHALLENGE_HOST`.
 
-The name is derived from the challenge id **and nothing else** — so replaying an
+The name is derived from the challenge id **and nothing else**, so replaying an
 id presents the same host, and the name tells you nothing about which fault was
 set. It deliberately carries no `challenge` label, because the target is passed to
 `netdoc` as its ordinary argument and the simulator does not hand that process a
@@ -72,14 +72,14 @@ token saying a challenge is happening.
 ### Answers
 
 Answers are picked by number or typed by name, and the names are the ones on the
-menu — nothing has to be memorised. Matching folds case, spaces, hyphens, and
+menu, so nothing has to be memorised. Matching folds case, spaces, hyphens, and
 underscores together, so `"TCP port blocked"`, `tcp_port_blocked`, and `blocked`
 are one answer.
 
 There is **no fuzzy matching**, on purpose: an answer selected by resemblance is a
 diagnosis nobody committed to.
 
-The answer vocabulary is printed by the menu, so it is not duplicated anywhere —
+The answer vocabulary is printed by the menu, so it is not duplicated anywhere,
 including here.
 
 ## Ways to draw a challenge
@@ -95,7 +95,7 @@ netdoc-sim challenge -difficulty hard
 
 `netdoc-sim starters` lists the curated packs and what each teaches;
 `netdoc-sim authored` lists the hand-written cases and their ids. Those commands
-are the inventory — this page names no ids of its own, because an id printed in a
+are the inventory, and this page names no ids of its own, because an id printed in a
 wiki page cannot be checked by the repository's tests and would go stale silently.
 
 ### Starter packs
@@ -105,7 +105,7 @@ second simulator, no second generator, and no second scoring path: every entry
 resolves through the same builder, plays on the same namespaces, is graded by the
 same oracle, and is replayable by its own id.
 
-A pack names **the layer you are practising** — which is a hint you asked for.
+A pack names **the layer you are practising**, which is a hint you asked for.
 Two design rules keep it a hint rather than an answer key:
 
 - Every pack holds **at least two** possible answers.
@@ -117,14 +117,14 @@ inside `fundamentals`, where it is one of four things it could be.
 
 `netdoc-sim starters <pack>` prints a pack's ids in order, so it can be worked
 through deliberately. `-starter` draws one at random, because the command keeps no
-record of what you have played — a progress file would be the wrong trade for a
+record of what you have played; a progress file would be the wrong trade for a
 game whose appeal is leaving nothing behind.
 
 ### Authored challenges
 
 A **generated** challenge is a draw: an id seeds a search over base scenarios and
 case numbers. To teach a *particular* fault that way you would scan ids until one
-fell out — which is a poor way to write a lesson, because you end up teaching
+fell out, which is a poor way to write a lesson, because you end up teaching
 whichever case the search reached first.
 
 An **authored** challenge names its base scenario and its fault directly. Everything
@@ -134,8 +134,8 @@ predicate, and scoring is the same function. There is no second correctness path
 and nothing hand-writes a node name, port, or address that could drift out of step
 with the topology.
 
-They come in deliberately confusable pairs — the port that answers versus the
-port that says nothing, an expired certificate versus one for the wrong name — so
+They come in deliberately confusable pairs (the port that answers versus the
+port that says nothing, an expired certificate versus one for the wrong name) so
 `netdoc-sim authored` is the fastest way to practise a distinction you keep
 getting wrong. Each line says *what telling it apart requires*, never what it is.
 
@@ -148,7 +148,7 @@ netdoc-sim challenge -daily=2026-03-04     # a particular day
 
 Everybody who plays today gets the same broken network, so results are comparable.
 
-The date is the **UTC calendar date**, not your local one — two people whose
+The date is the **UTC calendar date**, not your local one, because two people whose
 clocks disagree about what day it is have to get the same challenge, and a daily
 keyed to local midnight would give them different ones.
 
@@ -162,7 +162,7 @@ A result played as the daily carries the date, which is what makes two people's
 results comparable as the same day's puzzle.
 
 `-daily` refuses to be combined with anything that would pick a different
-challenge — an explicit id, `-difficulty`, `-starter` — by name, rather than by
+challenge (an explicit id, `-difficulty`, `-starter`) by name, rather than by
 inventing a precedence. Silently honouring one of the two would hand somebody a
 result they would post as the day's challenge when it was not.
 
@@ -170,12 +170,12 @@ result they would post as the day's challenge when it was not.
 
 An id looks like `V4-` followed by six hex digits: a **generator version** and a
 case. It resolves with no state on disk and no network, so **the same id is the
-same puzzle on anyone's machine** — natively on Linux, or through the image on any
+same puzzle on anyone's machine**, natively on Linux, or through the image on any
 host.
 
 The version is part of the id because it has to be. What an id means depends on
 the selection rules, the hunt generator behind them, and the base scenario YAML
-they draw from — so a change to any of the three would repoint every id already
+they draw from, so a change to any of the three would repoint every id already
 shared. Such a change adds a *new* version instead, leaving old ids resolving
 through the rules they were minted under. Each earlier version keeps its own
 frozen condition list and its own generator version.
@@ -194,12 +194,12 @@ Worth knowing if you played early ids and wondered why you kept getting DNS.
 
 V1 to V3 drew a base scenario and a case number, let the generator produce
 whatever mutation it produced, and retried until one was challenge-capable. That
-works — and it quietly let three implementation details decide what the game was
+works, and it quietly let three implementation details decide what the game was
 about: how many mutation variants a family happened to have, how many base
 scenarios its operator applied to, and which case the scan reached first.
 
 Measured across 4000 V3 ids, that put DNS at **23.4%** and a missing subnet route
-at **1.6%** — a sixteenfold spread nobody chose, in a game whose value is
+at **1.6%**, a sixteenfold spread nobody chose, in a game whose value is
 practising the rare ones.
 
 V4 picks **the answer first**, uniformly over the playable vocabulary, and only
@@ -253,18 +253,18 @@ graph TD
 
 A fault becomes challengeable when it passes four tests:
 
-1. **Independently observable** — the executed run left evidence, read off the
+1. **Independently observable**: the executed run left evidence, read off the
    wire or off the kernel, that the fault met live traffic.
-2. **Deterministic and replayable** — the same id sets the same puzzle, and the
+2. **Deterministic and replayable**: the same id sets the same puzzle, and the
    condition holds for the whole run or not at all.
-3. **The same network for both contestants** — you in the shell and the `netdoc`
+3. **The same network for both contestants**: you in the shell and the `netdoc`
    process must be able to see the same thing.
-4. **Inside the diagnostic scope** — a fault of the network itself, rather than of
+4. **Inside the diagnostic scope**: a fault of the network itself, rather than of
    an application the network delivered correctly.
 
 *"Network Doctor already recognizes it"* is deliberately **not** on that list, and
 nothing in the generation path can reach the recognition table or a diagnosis. A
-condition `netdoc` has no vocabulary for is still eligible — it is a loss for
+condition `netdoc` has no vocabulary for is still eligible, and it is a loss for
 `netdoc`, not a challenge that could never be set.
 
 ### What "ground truth" means here
@@ -287,19 +287,19 @@ and the round is **void** rather than won.
 The result reports how long you took: it starts when the briefing has been printed
 and you can begin, and stops when your answer is accepted. Building the
 namespaces, injecting the fault, `netdoc`'s own run, and tearing everything down
-are all **outside** it — so it measures you rather than the host.
+are all **outside** it, so it measures you rather than the host.
 
 Rereading the briefing, going back to the shell, and retyping a mistaken answer
 are all **inside** it, because they are part of solving it.
 
 It is measured on a monotonic clock and is deliberately **not part of the
-match-up** — `netdoc` is automated and a person is not. Nothing about it reaches
+match-up**, because `netdoc` is automated and a person is not. Nothing about it reaches
 challenge generation, the id, the truth, or replay.
 
 ## Sharing a result
 
 The session ends with a block you can paste anywhere. It carries the challenge id,
-the date if it was a daily, and two check marks — and **never names the fault**, so
+the date if it was a daily, and two check marks, and it **never names the fault**, so
 sharing your result does not spoil the puzzle for whoever plays it next.
 
 A starter pack's name is deliberately kept out of it too, since a pack names a
@@ -307,7 +307,7 @@ layer and would narrow the answer for the next player.
 
 The briefing prints the id, the difficulty, the node, and the host. The base
 scenario, seed, case number, and mutation **are** the answer, so they appear only
-in the reveal — and a test asserts the briefing contains none of them. Rereading
+in the reveal, and a test asserts the briefing contains none of them. Rereading
 the briefing with `b` goes through the same renderer, so there is no second, more
 generous version of it to drift.
 
@@ -316,8 +316,8 @@ generous version of it to drift.
 
 ## Requirements and cleanup
 
-Exactly what any other simulator run needs — the Linux namespace backend, no root
-— **plus a terminal**, because a person is being asked a question. On macOS or
+Exactly what any other simulator run needs, the Linux namespace backend and no
+root, **plus a terminal**, because a person is being asked a question. On macOS or
 Windows the Linux part comes from a container runtime.
 
 The shell enters the node through the same `nsenter` argument slice the `netdoc`
@@ -331,7 +331,7 @@ path including an abandoned session, and no state record is written at all. No
 account, no server, no leaderboard.
 
 Editing the network from inside the challenge shell is possible and is its own
-punishment — truth is collected *after* `netdoc` runs, so a repaired fault stops
+punishment: truth is collected *after* `netdoc` runs, so a repaired fault stops
 being observed and the challenge scores `no_result`.
 
 ## For automation
@@ -352,7 +352,7 @@ network.
 ## Extending it
 
 Adding a new playable diagnosis, or a new authored case, is a documented workflow
-with no hidden allowlists — the healthy oracle, the playable answer set, and V4
+with no hidden allowlists: the healthy oracle, the playable answer set, and V4
 generation all *derive* from the condition row you add rather than repeating it.
 The steps, the tests that will catch a mistake, and the reasoning are in
 [`docs/simulation.md`](https://github.com/heymaikol/network-doctor/blob/main/docs/simulation.md#adding-a-new-playable-diagnosis),
@@ -360,7 +360,7 @@ beside the code.
 
 ## Where next
 
-- [Hunts and Triage](Hunts-and-Triage) — the same machinery without the human.
-- [Simulator Overview](Simulator-Overview) — what is underneath all of this.
-- [Understanding Your Diagnosis](Understanding-Your-Diagnosis) — useful practice
+- [Hunts and Triage](Hunts-and-Triage): the same machinery without the human.
+- [Simulator Overview](Simulator-Overview): what is underneath all of this.
+- [Understanding Your Diagnosis](Understanding-Your-Diagnosis): useful practice
   material for beating `netdoc`.

@@ -1,7 +1,7 @@
 # Documentation Map
 
 Where documentation lives, and why. Read this before adding documentation
-anywhere — including to this wiki.
+anywhere, including to this wiki.
 
 ## The rule
 
@@ -40,9 +40,9 @@ Explanation, orientation, and worked reasoning:
 
 - **Why** the probe graph has independent branches, and what each split buys.
 - **How to read** a verdict and turn it into a next action.
-- **Conceptual architecture** — package boundaries and the two data flows.
+- **Conceptual architecture**: package boundaries and the two data flows.
 - **Conceptual walkthroughs** of Challenge Mode, hunts, and triage.
-- **Troubleshooting and FAQ** — behaviour that surprises people.
+- **Troubleshooting and FAQ**: behaviour that surprises people.
 - **Navigation** to the authoritative sources above.
 
 Where a page states a technical fact, it states it as *understanding* rather than
@@ -59,8 +59,8 @@ completion files. A wiki copy would be a fifth surface with no test behind it.
 **No scenario list.** `netdoc-sim scenarios` prints the current one, and the
 README already says so explicitly.
 
-**No literal generated challenge ids.** The repository has a test —
-`TestCurrentChallengeExamplesUseCurrentGeneration` — that checks every challenge
+**No literal generated challenge ids.** The repository has a test,
+`TestCurrentChallengeExamplesUseCurrentGeneration`, that checks every challenge
 id example in the README, `docs/simulation.md`, the `Dockerfile`,
 `cmd/netdoc-sim/challenge.go`, the man page, and the CLI help against the current
 generation, and fails if one is stale or does not resolve. **It cannot see this
@@ -93,14 +93,14 @@ relocated**, and the reasons are concrete rather than conservative:
   challenge-id test. Moving it would break a shipped container label and several
   source cross-references.
 - **`CONTRIBUTING.md`** is linked from the README and from GitHub's contribution
-  UI, and is correct for whichever tag you checked out — a property a single
+  UI, and is correct for whichever tag you checked out, a property a single
   always-latest wiki cannot have.
 - **Man pages and completions** are packaged artefacts and are test-enforced
   against the real CLI.
 
 A tagged release, an offline source tree, and a distribution package all need to
-carry their own documentation. A wiki has exactly one version — always the latest
-— which is right for explanation and wrong for reference.
+carry their own documentation. A wiki has exactly one version, always the latest,
+which is right for explanation and wrong for reference.
 
 ## Adding documentation: which surface?
 
@@ -120,7 +120,7 @@ graph TD
 One extra rule for the left branch: adding a `netdoc-sim` flag or command means
 updating the man page **and all six completion files** in the same commit.
 `TestShippedSurfacesDeclareExactlyTheRealCommands` and its per-flag sibling will
-fail the build otherwise — which is the mechanism working, not an obstacle.
+fail the build otherwise, which is the mechanism working, not an obstacle.
 
 ## Keeping this wiki honest
 
@@ -131,13 +131,13 @@ does not. Two habits keep it small:
    source.
 2. **Prefer statements that survive change.** *"The row never falls back to port
    53"* is a design invariant. *"The default timeout is 4 seconds"* is a value that
-   will move — point at `netdoc --help` instead.
+   will move, so point at `netdoc --help` instead.
 
 If you find this wiki disagreeing with the repository, **the repository is
 right**, and the wiki has a bug worth an issue.
 
 ## Where next
 
-- [Development and Contributing](Development-and-Contributing) — the validation
+- [Development and Contributing](Development-and-Contributing): the validation
   gate and PR expectations.
-- [Home](Home) — the full page index.
+- [Home](Home): the full page index.

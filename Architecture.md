@@ -2,7 +2,7 @@
 
 This page explains how the code is organised and how data actually flows through
 it. It is written from the implementation at `main`, not from an idealised
-diagram — where the shape is awkward, it says so.
+diagram, and where the shape is awkward it says so.
 
 ## Package layering
 
@@ -36,7 +36,7 @@ graph TD
 
 Note what is *not* there: no edge between `ui` and `simulation` in either
 direction, and nothing pointing upward. `internal/diagnostic` does not import
-`internal/report` either — the flattening from probe results into the JSON shape
+`internal/report` either; the flattening from probe results into the JSON shape
 happens in `main`, and the simulator does its own.
 
 | Layer | Packages | Rule |
@@ -53,7 +53,7 @@ Two consequences worth stating plainly:
 - **`internal/simulation` never links into `netdoc`.** It is imported by
   `cmd/netdoc-sim` alone. The simulator is a second binary, not a second product.
 
-This is not a convention — it is enforced. `architecture_test.go` in the
+This is not a convention, it is enforced. `architecture_test.go` in the
 repository root parses the imports of every production file under `internal/` and
 fails the build if any edge points sideways or up, or if a package appears that
 has no declared layer. A transitive violation is caught too, because every direct
@@ -93,7 +93,7 @@ type Probe struct {
 ```
 
 Which nodes exist depends on the target's protocol, and on whether a
-second-opinion resolver is configured — `--public-dns ""` omits that node
+second-opinion resolver is configured, and `--public-dns ""` omits that node
 entirely rather than emitting a skipped row.
 
 **3. Select.** `--check` / `--skip` filter the DAG. `--check` keeps the requested
@@ -104,7 +104,7 @@ unknown IDs with exit 2.
 **4. Run.** `RunAll` is a fixpoint scheduler. Every probe whose dependencies all
 have results starts immediately, in its own goroutine, under its own timeout
 child context. A probe receives an **immutable snapshot** of just its
-dependencies' outputs — never the live results map. A failed or skipped
+dependencies' outputs, never the live results map. A failed or skipped
 dependency records `SkipPrereq` synchronously, so a chain of doomed probes
 resolves without ever spawning a goroutine.
 
@@ -113,9 +113,9 @@ interactive path. `RunAll` is the headless one used by `--json` and by the
 simulator.
 
 **5. The evidence.** The result of the whole DAG is `map[ProbeID]ProbeResult`.
-`ProbeResult` carries the typed facts — status, an optional stable `Cause`,
+`ProbeResult` carries the typed facts (status, an optional stable `Cause`,
 addresses, the selected IP, source address and interface, per-address attempts,
-per-family connectivity, captive-portal evidence, duration — plus derived human
+per-family connectivity, captive-portal evidence, duration) plus derived human
 text (`Detail`, `Fix`). **The human text is never parsed back.** Everything
 downstream reads the typed fields.
 
@@ -124,7 +124,7 @@ out, so a hostile server's banner cannot inject terminal escapes into your
 terminal.
 
 **6. Diagnose.** `Diagnose(target, order, results)` returns `(summary, verdict)`.
-It is a pure function over the results map — no I/O, no clock, no network. It has
+It is a pure function over the results map, with no I/O, no clock, no network. It has
 two modes: a truth table over egress/DNS/proxy state for generic runs, and a walk
 up the protocol stack (DNS → TCP → TLS → HTTP → banner) reporting the first rung
 that broke for targeted runs. Case order is significant and commented as such,
@@ -132,7 +132,7 @@ because several cases overlap.
 
 **7. Render.** `internal/ui` draws rows; `main.go`'s `buildReport` flattens the
 same results into `internal/report`'s stable JSON shape. Both read the same typed
-results — there is no second diagnosis path.
+results, and there is no second diagnosis path.
 
 ## Flow 2: the simulator pipeline
 
@@ -175,7 +175,7 @@ from inside its own namespace.
 **The evidence path never reads the diagnosis.** This is the invariant the whole
 design rests on. Observations independent of `netdoc` establish truth; the
 diagnosis is then graded against that truth. Nothing derived from `netdoc`'s
-report is stored as simulator evidence — which is why no evidence field carries a
+report is stored as simulator evidence, which is why no evidence field carries a
 diagnosis verdict, and why simulator evidence is *able* to contradict `netdoc`.
 That is the point of having it.
 
@@ -204,12 +204,12 @@ graph LR
 The oracle keeps two halves rigidly apart, and this separation is the thing to
 understand:
 
-- **`observed`** reads simulator evidence and derived simulator truth **only** —
+- **`observed`** reads simulator evidence and derived simulator truth **only**,
   never the diagnosis. A mutation that was generated or applied establishes
   nothing on its own; only the certificate a client actually refused, the CONNECT
   a proxy actually declined, the kernel counter that actually matched a packet,
   or the client's own dial of a controlled endpoint does.
-- **`recognized`** reads one diagnosis **only** — never simulator evidence.
+- **`recognized`** reads one diagnosis **only**, never simulator evidence.
 
 Recognition is expressed over `netdoc`'s stable *cause vocabulary* and its
 structured per-family verdicts, **not** over probe IDs. That is deliberate: a
@@ -218,7 +218,7 @@ leaves the oracle correct.
 
 Challenge Mode adds a person as a second contestant on the `recognized` side, and
 adds an eligibility contract deciding which conditions may be set at all. Crucially,
-*"Network Doctor already recognizes it"* is **not** part of that contract — a
+*"Network Doctor already recognizes it"* is **not** part of that contract: a
 condition `netdoc` has no vocabulary for is still eligible, and scores as a loss
 for `netdoc` rather than being excluded.
 
@@ -240,7 +240,7 @@ sockets.
 its output is capped. Every simulation has setup, cleanup, and evidence deadlines.
 
 **Argument slices, never shell strings.** External commands are built as `[]string`
-and executed directly. Scenario values never become shell strings either — the
+and executed directly. Scenario values never become shell strings either; the
 backend constructs argument slices from validated logical names and addresses.
 Scenario authors cannot supply kernel interface names, commands, executable
 paths, arbitrary proxy URLs, certificate paths, qdisc handles, or raw firewall
@@ -254,13 +254,13 @@ subprocess text before it reaches a terminal or a report. It is fuzz-tested
 diagnosis engine, and the TUI are pure Go and identical across Linux, macOS, and
 Windows. Platform-specific garnish (default gateway, Wi-Fi SSID, socket send
 queue, OEM code page decoding) is isolated, and degrades to empty rather than
-failing the probe when unavailable. Release builds are `CGO_ENABLED=0` — no cgo.
+failing the probe when unavailable. Release builds are `CGO_ENABLED=0`, with no cgo.
 
 ## Where next
 
-- [Development and Contributing](Development-and-Contributing) — building,
+- [Development and Contributing](Development-and-Contributing): building,
   testing, and the validation gate.
-- [Simulator Overview](Simulator-Overview) — what a scenario is and how a run
+- [Simulator Overview](Simulator-Overview): what a scenario is and how a run
   works.
-- [How Network Doctor Works](How-Network-Doctor-Works) — the same probe graph
+- [How Network Doctor Works](How-Network-Doctor-Works): the same probe graph
   from a user's point of view.

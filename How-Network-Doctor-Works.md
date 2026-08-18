@@ -4,7 +4,7 @@ The design has one governing idea: **an unrelated failure must never hide a
 working path.** Almost everything else follows from it.
 
 A naive troubleshooter is a checklist run top to bottom, stopping at the first
-error. That produces the classic useless answer — "DNS failed" — when DNS is
+error. That produces the classic useless answer, "DNS failed", when DNS is
 broken *and* your Wi-Fi is fine *and* the target is perfectly reachable by IP.
 You learn one fact and lose three.
 
@@ -42,7 +42,7 @@ generic branches only. With a target, the protocol rows are chosen by the port
 and scheme: `443`/`8443` gets TLS + HTTPS + a plain HTTP row, `80` gets HTTP,
 `22` gets an SSH banner, `25`/`587` gets an SMTP banner.
 
-The exhaustive probe table — what each row passes on, and its caveats — is in the
+The exhaustive probe table, with what each row passes on and its caveats, is in the
 README's [How it diagnoses](https://github.com/heymaikol/network-doctor/blob/main/README.md#how-it-diagnoses)
 section, which is kept beside the code.
 
@@ -53,18 +53,18 @@ different faults with different fixes.
 
 **Direct egress vs. proxy egress.** The native probes deliberately bypass any
 configured proxy. So a corporate network where nothing works except through
-`HTTPS_PROXY` reports *"online via proxy"* rather than *"offline"* — direct
+`HTTPS_PROXY` reports *"online via proxy"* rather than *"offline"*: direct
 egress fails, the proxy row passes, and the summary says so.
 
 **System DNS vs. public DNS.** The second-opinion row queries a fixed public
 resolver directly. If it disagrees with your system resolver, that is evidence of
-split-horizon DNS or filtering — reported as a **Warn**, never a Fail, because
+split-horizon DNS or filtering, reported as a **Warn**, never a Fail, because
 disagreement is not by itself an error. If the public resolver cannot be reached
 at all, the row is N/A rather than a failure.
 
 **Plaintext DNS vs. encrypted DNS.** Encrypted DNS hangs off the *interface*, not
 off the plaintext DNS row, because they are separate network capabilities. A
-network can happily carry port-53 DNS while blocking DoH and DoT — which is
+network can happily carry port-53 DNS while blocking DoH and DoT, which is
 exactly the shape of "my terminal resolves fine but my browser cannot." The row
 never falls back to port 53; falling back would answer a different question.
 
@@ -93,9 +93,9 @@ and "your resolvers disagree" are all real findings that should not turn a green
 run red. A monitoring script that treats every non-PASS as an outage would page
 someone at 3am because a public resolver was slow.
 
-`SKIP` and `N/A` are also deliberately distinct. `SKIP` means *we could not ask* —
+`SKIP` and `N/A` are also deliberately distinct. `SKIP` means *we could not ask*:
 DNS failed, so there was no address to connect to. `N/A` means *the question does
-not apply* — you gave it an IP literal, so there is no name to resolve. Collapsing
+not apply*: you gave it an IP literal, so there is no name to resolve. Collapsing
 them would lose the difference between a blocked path and an irrelevant one.
 
 ## Two ideas that make the diagnosis trustworthy
@@ -104,7 +104,7 @@ them would lose the difference between a blocked path and an irrelevant one.
 
 Plenty of healthy hosts drop `ping`. A failed ping proves nothing, and a
 successful one proves less than a TCP connect. So round-trip time is measured
-from the **TCP connect handshake** instead — no ICMP, no raw sockets, no root.
+from the **TCP connect handshake** instead, with no ICMP, no raw sockets, no root.
 
 `ping` is still available as a drill-down tool, where it is evidence for a human
 to interpret rather than an input to the verdict.
@@ -113,7 +113,7 @@ to interpret rather than an input to the verdict.
 
 The most valuable thing the tool tells you is whose problem it is, and it refuses
 to guess. An unreachable target is blamed on the **service** only when direct
-egress *independently succeeded* — that is, only when there is proof the network
+egress *independently succeeded*, that is, only when there is proof the network
 works. With no working egress to compare against, the verdict is `network`,
 because accusing a host you never reached would be a guess.
 
@@ -142,14 +142,14 @@ so nothing can be acknowledged unless a full-size packet crossed.
 
 | Observation | Result |
 |---|---|
-| Some of the payload acknowledged | **Pass** — full-size packets cross |
-| Whole payload written, none acknowledged before the deadline | **Warn** — names the evidence and an MSS/MTU experiment |
-| Peer hangs up first | **N/A** — inconclusive, and it will not guess |
+| Some of the payload acknowledged | **Pass**: full-size packets cross |
+| Whole payload written, none acknowledged before the deadline | **Warn**: names the evidence and an MSS/MTU experiment |
+| Peer hangs up first | **N/A**: inconclusive, and it will not guess |
 
 **Why a completed write is deliberately not the test.** Linux treats the send
 buffer size as an accounting hint rather than a ceiling, so a socket reporting an
 8 KiB buffer will still swallow a 24 KiB write whole without a byte reaching the
-wire — which is precisely what a black hole looks like from userspace. Linux and
+wire, which is precisely what a black hole looks like from userspace. Linux and
 macOS therefore read the socket's outstanding send queue directly. Windows exposes
 no equivalent query and falls back to inferring delivery from the send buffer,
 and the row says so: on Windows this probe can miss a black hole, though the
@@ -157,7 +157,7 @@ TLS/HTTP timeouts beside it still show up.
 
 **It never Fails, on purpose.** A peer that accepts a connection and then stops
 reading stalls the write the same way, and a normal socket cannot discover the
-exact path MTU when ICMP is filtered. So the row reports what it saw — bytes
+exact path MTU when ICMP is filtered. So the row reports what it saw: bytes
 written, bytes acknowledged, the TCP MSS when the OS exposes it, and the local
 interface MTU *as context, never as a measured path MTU*. Only when this write
 **and** a protocol exchange both time out does the overall verdict call it a
@@ -180,7 +180,7 @@ know about them:
 Notes that matter:
 
 - The public-resolver row uses `8.8.8.8` by default. `--public-dns` changes it,
-  and `--public-dns ""` **removes the row entirely** — no query is sent, and the
+  and `--public-dns ""` **removes the row entirely**, so no query is sent, and the
   row is absent from both the TUI and the JSON. That is the switch for a strict
   egress policy or a privacy requirement.
 - `--public-dns` governs *only* the DNS second opinion. It is never reinterpreted
@@ -188,12 +188,12 @@ Notes that matter:
   endpoints.
 - Every probe is bounded by a per-probe timeout (`--timeout` overrides it;
   `netdoc --help` prints the default).
-- All of these ignore configured proxies, deliberately — an environment proxy
+- All of these ignore configured proxies, deliberately, because an environment proxy
   carrying the encrypted-DNS request would prove nothing about encrypted DNS.
 
 ## Where next
 
-- [Understanding Your Diagnosis](Understanding-Your-Diagnosis) — turning a verdict
+- [Understanding Your Diagnosis](Understanding-Your-Diagnosis): turning a verdict
   into an action.
-- [Architecture](Architecture) — how this is organised in code.
-- [Troubleshooting and FAQ](Troubleshooting-and-FAQ) — rows that surprise people.
+- [Architecture](Architecture): how this is organised in code.
+- [Troubleshooting and FAQ](Troubleshooting-and-FAQ): rows that surprise people.

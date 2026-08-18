@@ -3,14 +3,14 @@
 Network Doctor answers one question about a broken connection: **is the problem
 on my network, along the path, or at the service?**
 
-It does that by running independent, unprivileged, time-bounded probes —
-interface, DNS, TCP, TLS, HTTP, proxy, QUIC, encrypted DNS, path MTU — and
+It does that by running independent, unprivileged, time-bounded probes
+(interface, DNS, TCP, TLS, HTTP, proxy, QUIC, encrypted DNS, path MTU) and
 turning the results into a plain-English diagnosis instead of a wall of `ping`,
 `dig`, and `curl` output.
 
 This wiki is the **explanatory** half of the documentation. It teaches concepts,
 walks through workflows, and explains why things are built the way they are. It
-does not restate flags, defaults, exit codes, or inventories — those live beside
+does not restate flags, defaults, exit codes, or inventories, since those live beside
 the code, where they change in the same commit as the behaviour. See
 [Documentation Map](Documentation-Map) for what lives where and why.
 
@@ -42,31 +42,31 @@ a person added as the second contestant.
 
 ### I have a network problem
 
-1. **[Getting Started](Getting-Started)** — install, first run, what the screen
+1. **[Getting Started](Getting-Started)**: install, first run, what the screen
    is showing you.
-2. **[Understanding Your Diagnosis](Understanding-Your-Diagnosis)** — you have a
+2. **[Understanding Your Diagnosis](Understanding-Your-Diagnosis)**: you have a
    verdict; what does it mean and what do you do next.
-3. **[How Network Doctor Works](How-Network-Doctor-Works)** — why the probes are
+3. **[How Network Doctor Works](How-Network-Doctor-Works)**: why the probes are
    arranged the way they are, and why one failure never hides another.
-4. **[Troubleshooting and FAQ](Troubleshooting-and-FAQ)** — rows that behave
+4. **[Troubleshooting and FAQ](Troubleshooting-and-FAQ)**: rows that behave
    surprisingly, and the questions that come up most.
 
 ### I want to play with the simulator
 
-1. **[Challenge Mode](Challenge-Mode)** — diagnose a hidden fault yourself, then
+1. **[Challenge Mode](Challenge-Mode)**: diagnose a hidden fault yourself, then
    let Network Doctor try the same one. One container command on any OS.
-2. **[Simulator Overview](Simulator-Overview)** — what `netdoc-sim` builds, how a
+2. **[Simulator Overview](Simulator-Overview)**: what `netdoc-sim` builds, how a
    run is structured, and what a scenario is.
-3. **[Hunts and Triage](Hunts-and-Triage)** — automated fault generation, what a
+3. **[Hunts and Triage](Hunts-and-Triage)**: automated fault generation, what a
    "false negative" actually means here, and the nightly pipeline.
 
 ### I want to contribute
 
-1. **[Architecture](Architecture)** — package boundaries, the
+1. **[Architecture](Architecture)**: package boundaries, the
    probes → evidence → diagnosis flow, and the simulator pipeline.
-2. **[Development and Contributing](Development-and-Contributing)** — clone,
+2. **[Development and Contributing](Development-and-Contributing)**: clone,
    build, the validation gate, and what a good pull request looks like.
-3. **[Documentation Map](Documentation-Map)** — where to put documentation so it
+3. **[Documentation Map](Documentation-Map)**: where to put documentation so it
    does not drift.
 
 ---
@@ -83,7 +83,7 @@ repository is right and the wiki has a bug worth reporting.
 | [README](https://github.com/heymaikol/network-doctor/blob/main/README.md) | Install per platform, probe table, JSON schema, exit codes, validation gate |
 | [`docs/simulation.md`](https://github.com/heymaikol/network-doctor/blob/main/docs/simulation.md) | The complete simulator guide: setup, scenarios, campaigns, hunts, triage, the challenge contract |
 | [CONTRIBUTING.md](https://github.com/heymaikol/network-doctor/blob/main/CONTRIBUTING.md) | Package layout rules, validation requirements, PR expectations |
-| `netdoc-sim scenarios` / `starters` / `authored` | The current inventories — never a hand-written list |
+| `netdoc-sim scenarios` / `starters` / `authored` | The current inventories, never a hand-written list |
 | [SECURITY.md](https://github.com/heymaikol/network-doctor/blob/main/SECURITY.md) | Reporting a vulnerability |
 
 ---

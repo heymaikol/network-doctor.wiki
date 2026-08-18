@@ -10,8 +10,8 @@ else here is meant to be scripted.
 
 > The authoritative guide is
 > [`docs/simulation.md`](https://github.com/heymaikol/network-doctor/blob/main/docs/simulation.md)
-> in the repository. It lives beside the code because most of it — scenario
-> schema, fault semantics, evidence fields, the challenge contract — has to change
+> in the repository. It lives beside the code because most of it (scenario
+> schema, fault semantics, evidence fields, the challenge contract) has to change
 > in the same commit as the implementation. This page explains the *shape* of the
 > thing so that document is easier to read.
 
@@ -23,7 +23,7 @@ the internet on demand, and you cannot know for certain what was broken.
 
 A simulation makes the fault **known by construction**, so `netdoc`'s
 machine-readable diagnosis can be *graded* instead of eyeballed. No model, no
-heuristic, and no language model decides whether it was right — the comparison is
+heuristic, and no language model decides whether it was right; the comparison is
 between a structured expectation and a structured report.
 
 ## Getting it
@@ -32,7 +32,7 @@ between a structured expectation and a structured report.
 release and at the same version. Nothing else to fetch. See the README's
 [Linux install section](https://github.com/heymaikol/network-doctor/blob/main/README.md#linux).
 
-**On macOS and Windows**, the binary is not in the download — and this is the one
+**On macOS and Windows**, the binary is not in the download, and this is the one
 thing about the simulator people most often misunderstand:
 
 > The backend is Linux namespaces, and **there is no other one**. macOS and
@@ -53,8 +53,8 @@ a Linux container will do. No clone, no Go toolchain, no knowledge of namespaces
 
 The exact image name, tags, run flags, capability requirements, and the two hosts
 that need extra policy flags are documented in
-[`docs/simulation.md`](https://github.com/heymaikol/network-doctor/blob/main/docs/simulation.md#running-it-in-a-container) —
-they are tested against the real image in `container_test.go`, which is why they
+[`docs/simulation.md`](https://github.com/heymaikol/network-doctor/blob/main/docs/simulation.md#running-it-in-a-container),
+and they are tested against the real image in `container_test.go`, which is why they
 are not restated here.
 
 **Contributors** build both binaries from the clone, so a run grades the `netdoc`
@@ -73,7 +73,7 @@ different build is worse than a run that did not happen. The binary is resolved
 **once**, in the launcher, where `$PATH` and the working directory still mean what
 you meant by them:
 
-1. `-netdoc` when given — a path names that file, a bare name is looked up on
+1. `-netdoc` when given: a path names that file, a bare name is looked up on
    `$PATH`. An explicit binary that does not exist or cannot execute is an
    **error**; nothing falls back.
 2. A `netdoc` sitting **next to** the `netdoc-sim` binary. This is what makes
@@ -81,7 +81,7 @@ you meant by them:
 3. A `netdoc` on `$PATH`.
 
 Two traps: `go run ./cmd/netdoc-sim` puts the binary in a build cache, so step 2
-finds nothing — build it, or pass `-netdoc`. And build with `CGO_ENABLED=0`, or a
+finds nothing, so build it, or pass `-netdoc`. And build with `CGO_ENABLED=0`, or a
 cgo build may resolve through the host's system resolver instead of the node's
 private `/etc/resolv.conf`, testing the host rather than the simulation.
 
@@ -93,7 +93,7 @@ printed*, so a result names the build that produced it.
 Linux, unprivileged user namespaces, and the `ip`, `nsenter`, `nft`, and `tc`
 tools. Seeded netem loss or jitter additionally needs iproute2 6.6 or newer.
 
-Do not guess — ask the host:
+Do not guess, ask the host:
 
 ```sh
 netdoc-sim capabilities
@@ -124,7 +124,7 @@ netdoc-sim validate <name>  # parse and check without building anything
 netdoc-sim run <name>       # build it, run netdoc in it, print the report
 ```
 
-`netdoc-sim scenarios` is **the** source of truth for the built-in inventory —
+`netdoc-sim scenarios` is **the** source of truth for the built-in inventory:
 neither this wiki nor the README keeps a copy, because a hand-maintained list is
 a list that goes stale. A scenario argument may also be a path to a YAML file.
 
@@ -145,7 +145,7 @@ netdoc-sim cleanup <id>         # release it (or -all)
 
 `netdoc-sim help` prints every command and flag with its default. That output is
 tested for exact agreement with the real command, the man page, and all six shell
-completion files — so it is never out of date, and this page does not repeat it.
+completion files, so it is never out of date, and this page does not repeat it.
 
 ## How a run is built
 
@@ -163,7 +163,7 @@ that bridge; a **router is just an ordinary node attached to multiple segments**
 Each node gets a private generated `/etc/resolv.conf`.
 
 `netdoc` runs unmodified in the selected client node. The simulator does not
-reimplement probes or verdict logic — that would defeat the purpose.
+reimplement probes or verdict logic, which would defeat the purpose.
 
 ## What a scenario is
 
@@ -178,13 +178,13 @@ A YAML file with four operational parts:
 
 The schema accepts **logical intent**, and trusted code derives the operating
 system arguments. Authors write `{type: drop, node: resolver, direction: inbound,
-protocol: udp, port: 53}` — not an `nft` expression. They cannot supply kernel
+protocol: udp, port: 53}`, not an `nft` expression. They cannot supply kernel
 interface names, commands, executable paths, arbitrary proxy URLs or environment
 variables, certificate keys or paths, qdisc handles, or raw firewall expressions.
 Addresses are parsed and rendered canonically with `net/netip`, and routes accept
 a prefix or `default`, never free-form `ip` syntax.
 
-Expectations match `netdoc`'s **stable machine-readable contract** — probe ID,
+Expectations match `netdoc`'s **stable machine-readable contract**: probe ID,
 `PASS`/`WARN`/`FAIL`/`SKIP`/`N/A`, verdict, and optional structured cause or
 address-family state. **They never match English diagnosis text.** That is what
 lets the prose be improved without breaking the test suite.
@@ -192,14 +192,14 @@ lets the prose be improved without breaking the test suite.
 ### Writing one
 
 The scenario files themselves are the authoritative examples, and the guide names
-which one to start from for each feature — single-segment, routed, dual-stack,
+which one to start from for each feature: single-segment, routed, dual-stack,
 multipath, proxies, TLS, timed faults, campaigns. Start there rather than from a
 blank file:
 
 - [`internal/simulation/scenarios/`](https://github.com/heymaikol/network-doctor/tree/main/internal/simulation/scenarios)
-  — every built-in, embedded into the binary at build time.
+  lists every built-in, embedded into the binary at build time.
 - [Scenario authoring in `docs/simulation.md`](https://github.com/heymaikol/network-doctor/blob/main/docs/simulation.md#scenario-authoring)
-  — the fault and service semantics that are easy to get wrong even after reading
+  covers the fault and service semantics that are easy to get wrong even after reading
   a scenario, and the step-by-step workflow for adding one.
 
 Two semantics genuinely worth reading before your first scenario, because getting
@@ -209,7 +209,7 @@ them backwards produces a scenario that tests nothing:
   return an immediate refusal. `direction: inbound` silently discards on arrival,
   so the sender waits for its timeout. Black-holed remote resolvers and services
   need **inbound**.
-- A `pmtu_blackhole` needs *both* halves — a narrowed router interface **and**
+- A `pmtu_blackhole` needs *both* halves: a narrowed router interface **and**
   dropped ICMP fragmentation-needed replies. Narrowing a hop that still reports
   the smaller MTU gets discovered and worked around; narrowing an endpoint makes
   the local kernel refuse the send instead of losing the packet silently. It is
@@ -246,7 +246,7 @@ backend, no second scoring path, and no second fault model anywhere in that list
 
 Worth stating, because it shapes what pull requests get accepted:
 
-The simulator — including campaigns, hunts, and triage — is maintained for bug,
+The simulator, including campaigns, hunts, and triage, is maintained for bug,
 safety, correctness, determinism, compatibility, and regression work. **A fault
 model or scenario is added only for** a real bug, a diagnostic blind spot, a
 reproducible field condition, a regression, or an identified missing network
@@ -259,7 +259,7 @@ testing `netdoc`, not a network emulator competing with the real ones.
 
 - Linux is the only maintained backend; the container image is packaging around
   it, not a second one.
-- Topology is static unicast IPv4/IPv6 over simulator-owned bridges — **no** NAT,
+- Topology is static unicast IPv4/IPv6 over simulator-owned bridges, with **no** NAT,
   address autoconfiguration, dynamic routing, tunnels, ECMP, or VLAN model.
 - Services are deliberately narrow probe fixtures, not general DNS, HTTP, proxy,
   TLS, QUIC, encrypted-DNS, or TCP implementations.
@@ -270,6 +270,6 @@ testing `netdoc`, not a network emulator competing with the real ones.
 
 ## Where next
 
-- [Challenge Mode](Challenge-Mode) — play against `netdoc`.
-- [Hunts and Triage](Hunts-and-Triage) — automated fault generation.
-- [Architecture](Architecture) — the simulator pipeline in context.
+- [Challenge Mode](Challenge-Mode): play against `netdoc`.
+- [Hunts and Triage](Hunts-and-Triage): automated fault generation.
+- [Architecture](Architecture): the simulator pipeline in context.

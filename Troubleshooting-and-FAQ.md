@@ -11,7 +11,7 @@ rather than repeating it.
 ### A row says WARN. Is that a failure?
 
 **No.** Warn never counts as a failure and never changes the exit code. It means
-"this worked, but something about it is worth knowing" — high latency, one address
+"this worked, but something about it is worth knowing": high latency, one address
 family down, resolvers disagreeing, an ambiguous source interface, a bulk write
 that went unacknowledged.
 
@@ -23,10 +23,10 @@ absence of `!` rows.
 `N/A` means the question does not apply, and it is deliberately distinct from
 `SKIP`:
 
-- **N/A** — there is nothing to ask. DNS against an IP literal. The proxy row
+- **N/A**: there is nothing to ask. DNS against an IP literal. The proxy row
   with no proxy configured, or with `NO_PROXY` exempting the probe host. The
   public-DNS row when outbound DNS is unavailable.
-- **SKIP** — we could not ask. A prerequisite failed, so this probe never ran.
+- **SKIP**: we could not ask. A prerequisite failed, so this probe never ran.
 
 The Path MTU row also reports N/A when the peer hung up first: the result is
 genuinely inconclusive, and the probe will not guess.
@@ -34,7 +34,7 @@ genuinely inconclusive, and the probe will not guess.
 ### Why does `ping` work but `netdoc` says the network is broken? (or vice versa)
 
 Because no verdict depends on ICMP, on purpose. Plenty of healthy hosts drop
-`ping`, so a failed ping proves nothing — and a successful one proves *less* than
+`ping`, so a failed ping proves nothing, and a successful one proves *less* than
 a TCP connect, since ICMP and TCP can take different paths and hit different
 filters.
 
@@ -44,7 +44,7 @@ input to the verdict.
 
 ### The QUIC row fails but everything else works
 
-TCP/443 works, UDP/443 does not — something on the path filters QUIC. The verdict
+TCP/443 works, UDP/443 does not, so something on the path filters QUIC. The verdict
 is `degraded`, not broken, because browsers and applications fall back to TCP
 automatically. The symptom is usually slower page starts, not an outage.
 
@@ -61,11 +61,11 @@ ordinary port-53 DNS while blocking DoH and DoT.
 This is the shape of *"my terminal resolves fine but my browser cannot"*, since
 modern browsers try encrypted DNS first.
 
-The row never falls back to port 53 — falling back would answer a different
+The row never falls back to port 53, since falling back would answer a different
 question. And note what it actually proves: a **correlated DNS exchange** over DoH
 or DoT. `NOERROR` and `NXDOMAIN` both pass even with no answer records. A
 standard-query error such as `SERVFAIL` or `REFUSED` **warns**, because the
-resolver was reached but did not complete the query — that is never diagnosed as a
+resolver was reached but did not complete the query, which is never diagnosed as a
 network block.
 
 ### The DNS rows disagree with each other
@@ -83,7 +83,7 @@ egress policy or a privacy requirement means that must not happen:
 netdoc --public-dns "" host
 ```
 
-The row is then **absent** from the TUI and from the JSON, and no query is sent —
+The row is then **absent** from the TUI and from the JSON, and no query is sent:
 it is not a skipped row, it does not exist. `--public-dns <ip>` points it at a
 different resolver instead.
 
@@ -126,7 +126,7 @@ The toolbox greys out tools whose binary is missing and shows an install hint.
 Common cases: `mtr` on macOS comes from Homebrew; `nmap` is never preinstalled;
 `traceroute` is a separate package on some minimal Linux images.
 
-Two tools — the `nmap` port scan (`n`) and the LAN map (`v`) — are gated behind an
+Two tools, the `nmap` port scan (`n`) and the LAN map (`v`), are gated behind an
 explicit confirmation, because unlike everything else they actively probe other
 hosts. The LAN scan runs host discovery without raw sockets or root and caps its
 scope at the source address's `/24`.
@@ -144,7 +144,7 @@ unbound **on purpose**:
   at all.
 
 Where binding *is* supported, Linux and macOS tools use the interface name and
-Windows tools bind by source address — with the caveat that `ping` and `tracert`
+Windows tools bind by source address, with the caveat that `ping` and `tracert`
 on Windows can do so only for IPv6 destinations, and `curl.exe` cannot bind by
 interface name at all. The README's
 [Usage section](https://github.com/heymaikol/network-doctor/blob/main/README.md#usage)
@@ -155,8 +155,8 @@ guessed**.
 
 ### `go install` gave me a command called `network-doctor`
 
-`go install` names the binary after the module. Rename it to `netdoc` if you like
-— everything else is identical. Packages install it as `netdoc` already.
+`go install` names the binary after the module. Rename it to `netdoc` if you like;
+everything else is identical. Packages install it as `netdoc` already.
 
 ### SSH login (`S`) will not accept my password on Windows
 
@@ -180,7 +180,7 @@ Three cases you will hit:
 - **A `ProxyJump` in your `ssh_config`.** The whole `ssh` subtree inherits the
   askpass setting, so the jump host's `ssh` asks the helper too. Prompts naming a
   host are answered only for the target; prompts naming *nobody* are refused
-  outright on a proxied connection, because the wording is no evidence —
+  outright on a proxied connection, because the wording is no evidence:
   keyboard-interactive text is written by the far end, so a jump host can call its
   question a passphrase.
 - **`ssh -G` fails.** With no resolved config there is no way to tell whose prompt
@@ -194,7 +194,7 @@ by the whole subtree `ssh` starts. On Linux that environment is readable through
 
 ### Can I clear the saved target history?
 
-`--no-history` turns it off for one run — the file is neither read nor written,
+`--no-history` turns it off for one run, so the file is neither read nor written,
 so what you type stays in that session. It deliberately **leaves an existing file
 untouched**: exit `netdoc` and delete it to clear what is already saved.
 
@@ -209,7 +209,7 @@ No. Diagnosing your own machine's network from inside a container would diagnose
 the container. `netdoc` needs no container on any platform.
 
 The container image exists for `netdoc-sim`, which is a different situation
-entirely — see below.
+entirely; see below.
 
 ---
 
@@ -221,7 +221,7 @@ Correct, and intended. The simulator's backend is Linux namespaces and there is
 **no other one**, so those downloads ship `netdoc` alone.
 
 Run the published image on any Linux container runtime instead. That is the same
-binary on the same backend, on the Linux kernel your runtime already provides —
+binary on the same backend, on the Linux kernel your runtime already provides:
 packaging, not a port. See
 [Simulator Overview](Simulator-Overview#getting-it).
 
@@ -234,8 +234,8 @@ Three causes, in rough order of likelihood:
 
 | Cause | Fix |
 |---|---|
-| **Docker's default seccomp profile** refuses `clone(CLONE_NEWUSER)` unless the container was configured with `CAP_SYS_ADMIN` | Add the capability, or relax the syscall filter directly — both forms are tested. Podman's default profile permits it and needs neither. |
-| **AppArmor on Ubuntu/Debian Docker Engine** — the `docker-default` profile denies `mount` | `--security-opt apparmor=unconfined` |
+| **Docker's default seccomp profile** refuses `clone(CLONE_NEWUSER)` unless the container was configured with `CAP_SYS_ADMIN` | Add the capability, or relax the syscall filter directly, and both forms are tested. Podman's default profile permits it and needs neither. |
+| **AppArmor on Ubuntu/Debian Docker Engine**, where the `docker-default` profile denies `mount` | `--security-opt apparmor=unconfined` |
 | **Ubuntu 24.04+** restricts unprivileged user namespaces outright | Host policy. The same restriction affects native runs; CI clears it with a `sysctl`. |
 
 The exact flags are in
@@ -248,7 +248,7 @@ them.
 
 ### Does the container need `--privileged`?
 
-**No** — and neither does anything else on the usual list. No `NET_ADMIN`, no host
+**No**, and neither does anything else on the usual list. No `NET_ADMIN`, no host
 network, no host PID namespace, no bind mounts, no Docker socket, no access to any
 host path.
 
@@ -256,7 +256,7 @@ The simulator needs **no capability at all**: it creates a user namespace and
 becomes root inside it, and on the host side the kernel gives it nothing. A test
 proves this by taking every capability away and running a full simulation. The one
 capability the docs hand out is there for Docker's *seccomp profile*, not for the
-simulation — and the image runs as an unprivileged user so that the capability is
+simulation, and the image runs as an unprivileged user so that the capability is
 not what the work is done with.
 
 `--cap-add NET_ADMIN` on its own does not even work, which is the clearest
@@ -264,13 +264,13 @@ statement of what the requirement actually is.
 
 ### My run graded the wrong `netdoc`
 
-Check the resolution order — the binary is picked once, in the launcher. Two
+Check the resolution order, since the binary is picked once, in the launcher. Two
 traps:
 
 - `go run ./cmd/netdoc-sim` puts the binary in a build cache, so the
   "sibling `netdoc`" step finds nothing. **Build `netdoc-sim`, or pass `-netdoc`.**
 - Build with `CGO_ENABLED=0`. A cgo build may resolve through the host's system
-  resolver instead of the node's private `/etc/resolv.conf` — testing the host
+  resolver instead of the node's private `/etc/resolv.conf`, testing the host
   rather than the simulation.
 
 Every result records the absolute path and the version string that binary printed,
@@ -280,7 +280,7 @@ so you can always check after the fact. Details:
 ### The `healthy` scenario started failing and I did not touch the simulator
 
 You probably changed a fixed probe endpoint in `internal/diagnostic`. That failure
-is **intentional** — `healthy` is the canary, and it fails with a `false_positive`
+is **intentional**: `healthy` is the canary, and it fails with a `false_positive`
 suggestion naming the stale probe.
 
 The simulation has no internet, so scenarios claim `netdoc`'s compiled-in public
@@ -308,13 +308,13 @@ A challenge needs a terminal, because a person is being asked a question. A pipe
 stdin is consumed by the shell, so a run without a terminal and without a
 submission scores a give-up.
 
-For automation, pass `-answer <name>` or `-give-up` — which is what `-json`
+For automation, pass `-answer <name>` or `-give-up`, which is what `-json`
 requires anyway.
 
 ### Are challenge results comparable between machines?
 
 Yes, for the puzzle. A challenge id resolves with no state on disk and no network,
-so **the same id is the same broken network on anyone's machine** — natively on
+so **the same id is the same broken network on anyone's machine**, natively on
 Linux or through the image on any host.
 
 Two things are *not* reproducible from the id, and are marked as session data
@@ -349,7 +349,7 @@ packages so that Challenge Mode is playable without a Go toolchain.
 
 Only for a real bug, a diagnostic blind spot, a reproducible field condition, a
 regression, or an identified missing network behaviour relevant to Network Doctor.
-General simulator expansion is explicitly not a project goal — see
+General simulator expansion is explicitly not a project goal; see
 [maintenance scope](Simulator-Overview#maintenance-scope).
 
 ### Is the JSON output stable?
@@ -365,7 +365,7 @@ so write your parser accordingly.
 ### How do I verify a downloaded release?
 
 Releases carry a signed attestation binding each artifact to the workflow run that
-built it — binaries, the source tarball, the `.deb`/`.rpm`/`.apk` packages, and the
+built it: binaries, the source tarball, the `.deb`/`.rpm`/`.apk` packages, and the
 Windows `.zip`. The `gh attestation verify` invocation is in the README's
 [Verify your download](https://github.com/heymaikol/network-doctor/blob/main/README.md#verify-your-download)
 section.
@@ -377,7 +377,7 @@ rather than this attestation.
 ### Where do I report a security issue?
 
 Privately, through a GitHub Security Advisory or the contact in
-[SECURITY.md](https://github.com/heymaikol/network-doctor/blob/main/SECURITY.md) —
+[SECURITY.md](https://github.com/heymaikol/network-doctor/blob/main/SECURITY.md),
 not a public issue.
 
 ---
@@ -387,5 +387,5 @@ not a public issue.
 Open an issue with a `netdoc --json` run attached, your OS and architecture, and
 the smallest sequence that reproduces it. See
 [Development and Contributing](Development-and-Contributing#before-opening-an-issue)
-for what makes a report actionable — and check what you paste for private
+for what makes a report actionable, and check what you paste for private
 hostnames and addresses first.
