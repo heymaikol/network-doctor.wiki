@@ -8,6 +8,14 @@ rather than repeating it.
 
 ## `netdoc`
 
+### Wi-Fi is connected, but the device says there is no internet
+
+Joining a Wi-Fi network does not establish that DNS, internet egress, and the
+destination service all work. First compare another device and another site;
+then use Network Doctor to identify the failed layer. Follow the
+[Wi-Fi connected but no internet guide](WiFi-Connected-but-No-Internet) for
+read-only checks and the next safe troubleshooting step.
+
 ### A row says WARN. Is that a failure?
 
 **No.** Warn never counts as a failure and never changes the exit code. It means
