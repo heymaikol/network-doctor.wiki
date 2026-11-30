@@ -115,6 +115,9 @@ For a second view of hostname resolution, use `nslookup example.com` if that
 tool is available. An answer confirms what that resolver returned; it does not
 prove the website accepts connections. On managed networks, internal names
 may intentionally return different results from public DNS.
+If the device explicitly reports a DNS server error, use the
+[DNS Server Not Responding?](DNS-Server-Not-Responding) guide to distinguish
+a timeout, a missing name, and a later connection failure.
 
 ### If some sites work and others do not
 

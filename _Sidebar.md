@@ -6,6 +6,7 @@
 - [How Network Doctor Works](How-Network-Doctor-Works)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
 - [Wi-Fi connected but no internet](WiFi-Connected-but-No-Internet)
+- [DNS server not responding](DNS-Server-Not-Responding)
 - [VPN connected but websites won't load](VPN-Connected-but-Websites-Wont-Load)
 - [Ping works but websites won't load](Ping-Works-but-Websites-Wont-Load)
 

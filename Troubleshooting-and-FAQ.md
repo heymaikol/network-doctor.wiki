@@ -16,6 +16,15 @@ then use Network Doctor to identify the failed layer. Follow the
 [Wi-Fi connected but no internet guide](WiFi-Connected-but-No-Internet) for
 read-only checks and the next safe troubleshooting step.
 
+### The computer says DNS server not responding
+
+This does not necessarily mean the DNS server itself is down. A timeout may
+come from routing or filtering, while a completed lookup can still be followed
+by a TCP, TLS, or HTTP failure. Compare the configured resolver and the broader
+connection before changing DNS settings. Follow the
+[DNS server not responding guide](DNS-Server-Not-Responding) for read-only
+checks, per-platform configuration commands, and safe next steps.
+
 ### A row says WARN. Is that a failure?
 
 **No.** Warn never counts as a failure and never changes the exit code. It means

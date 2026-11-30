@@ -52,9 +52,11 @@ a person added as the second contestant.
    surprisingly, and the questions that come up most.
 5. **[Wi-Fi Connected but No Internet?](WiFi-Connected-but-No-Internet)**:
    distinguish wireless association from DNS, routing, and service failures.
-6. **[VPN Connected but Websites Won't Load?](VPN-Connected-but-Websites-Wont-Load)**:
+6. **[DNS Server Not Responding?](DNS-Server-Not-Responding)**:
+   tell a resolver timeout from a missing name or a broader network problem.
+7. **[VPN Connected but Websites Won't Load?](VPN-Connected-but-Websites-Wont-Load)**:
    a step-by-step diagnosis of DNS, routing, TLS, and path-MTU symptoms.
-7. **[Ping Works but Websites Won't Load?](Ping-Works-but-Websites-Wont-Load)**:
+8. **[Ping Works but Websites Won't Load?](Ping-Works-but-Websites-Wont-Load)**:
    find out why an ICMP reply does not guarantee that HTTPS will work.
 
 ### I want to play with the simulator
