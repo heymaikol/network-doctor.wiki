@@ -16,7 +16,8 @@ The short version:
 
 - **Windows**: Scoop (from the project bucket).
 - **macOS**: Homebrew.
-- **Linux**: A COPR repo on Fedora, or a downloadable `.deb`/`.rpm`/`.apk`.
+- **Linux**: Downloadable `.deb`/`.rpm`/`.apk` packages. The former Fedora
+  COPR repository is not updated by the release workflow.
 - **Anywhere with Go**: `go install`, or build from a clone.
 
 Two things worth knowing before you install:
