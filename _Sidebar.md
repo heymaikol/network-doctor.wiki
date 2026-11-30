@@ -6,6 +6,7 @@
 - [How Network Doctor Works](How-Network-Doctor-Works)
 - [Troubleshooting and FAQ](Troubleshooting-and-FAQ)
 - [VPN connected but websites won't load](VPN-Connected-but-Websites-Wont-Load)
+- [Ping works but websites won't load](Ping-Works-but-Websites-Wont-Load)
 
 **Using `netdoc-sim`**
 - [Challenge Mode](Challenge-Mode)

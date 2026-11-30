@@ -42,6 +42,9 @@ Round-trip time comes from the TCP connect handshake instead. `ping` is availabl
 as a drill-down tool, where it is evidence for you to interpret rather than an
 input to the verdict.
 
+If ping replies but a website still will not open, follow the
+[layer-by-layer website troubleshooting guide](Ping-Works-but-Websites-Wont-Load).
+
 ### The QUIC row fails but everything else works
 
 TCP/443 works, UDP/443 does not, so something on the path filters QUIC. The verdict
