@@ -101,7 +101,7 @@ still contact external reference endpoints. See
 before running it on a restricted network.
 
 For more detail on what each row means, see
-[Understanding Your Diagnosis](Understanding-Your-Diagnosis#dns--the-name-did-not-resolve)
+[Understanding Your Diagnosis](Understanding-Your-Diagnosis#dns-the-name-did-not-resolve)
 and [Troubleshooting and FAQ](Troubleshooting-and-FAQ).
 
 ## 4. Inspect your DNS configuration without changing it
