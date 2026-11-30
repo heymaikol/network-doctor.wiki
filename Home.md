@@ -50,6 +50,8 @@ a person added as the second contestant.
    arranged the way they are, and why one failure never hides another.
 4. **[Troubleshooting and FAQ](Troubleshooting-and-FAQ)**: rows that behave
    surprisingly, and the questions that come up most.
+5. **[VPN Connected but Websites Won't Load?](VPN-Connected-but-Websites-Wont-Load)**:
+   a step-by-step diagnosis of DNS, routing, TLS, and path-MTU symptoms.
 
 ### I want to play with the simulator
 
