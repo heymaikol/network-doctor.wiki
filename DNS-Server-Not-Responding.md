@@ -187,6 +187,9 @@ netdoc --watch example.com
 Stop the session after collecting enough evidence. Repeated probes generate
 traffic, so follow the network's acceptable-use rules.
 
+For recurring failures and Watch Mode's sampling limits, see
+[Internet Keeps Disconnecting?](Internet-Keeps-Disconnecting).
+
 If you need another person to review the result, generate a local support
 report:
 

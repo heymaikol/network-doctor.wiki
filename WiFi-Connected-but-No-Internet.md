@@ -148,6 +148,10 @@ Note the time of the browser failure and compare it with the recorded checks.
 Repeated probing can itself generate network traffic, so stop when you have
 enough evidence and follow the network's acceptable-use rules.
 
+For guidance on interpreting Watch Mode incidents, sampling limits, and
+repeated disconnects, follow
+[Internet Keeps Disconnecting?](Internet-Keeps-Disconnecting).
+
 If you need help, create a support report locally:
 
 ```sh

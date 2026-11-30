@@ -25,6 +25,16 @@ connection before changing DNS settings. Follow the
 [DNS server not responding guide](DNS-Server-Not-Responding) for read-only
 checks, per-platform configuration commands, and safe next steps.
 
+### The internet keeps disconnecting and recovering
+
+First determine whether the device loses its Wi-Fi or Ethernet connection,
+whether every destination fails, and whether another device is affected at
+the same time. A passing speed test between outages does not identify the
+failure. Watch Mode can sample the connection over time, but it does not
+prove uninterrupted service between its measurements. Follow the
+[intermittent connectivity guide](Internet-Keeps-Disconnecting) to collect
+failures and recoveries and choose a safe next step.
+
 ### A row says WARN. Is that a failure?
 
 **No.** Warn never counts as a failure and never changes the exit code. It means
