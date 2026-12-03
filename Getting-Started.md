@@ -115,6 +115,10 @@ diagnosis first, for when you already know what you want to look at.
 
 ### The intermittent failure
 
+[Watch the Watch Mode demonstration (37 seconds)](https://youtu.be/t8G7p20Nuxc)
+
+See how Network Doctor detects a simulated local device losing connectivity, records the incident, and observes recovery while general internet access remains healthy.
+
 ```sh
 netdoc --watch host
 ```

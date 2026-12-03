@@ -60,6 +60,10 @@ worked earlier or will keep working.
 
 ## 3. Use Watch Mode to record failures and recoveries
 
+[Watch the Watch Mode demonstration (37 seconds)](https://youtu.be/t8G7p20Nuxc)
+
+See how Network Doctor detects a simulated local device losing connectivity, records the incident, and observes recovery while general internet access remains healthy.
+
 Watch Mode repeats the diagnosis and tracks changing outcomes:
 
 ```sh
