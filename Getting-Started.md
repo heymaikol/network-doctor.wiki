@@ -18,6 +18,7 @@ The short version:
 - **macOS**: Homebrew.
 - **Linux**: Downloadable `.deb`/`.rpm`/`.apk` packages. The former Fedora
   COPR repository is not updated by the release workflow.
+- **Arch Linux**: [Community AUR package](https://aur.archlinux.org/packages/network-doctor).
 - **Anywhere with Go**: `go install`, or build from a clone.
 
 Two things worth knowing before you install:
