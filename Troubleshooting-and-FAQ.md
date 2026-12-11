@@ -1,8 +1,10 @@
 # Troubleshooting and FAQ
 
-Behaviour that surprises people, and the questions that come up most. Where an
-answer depends on an exact flag or default, it points at the command's own help
-rather than repeating it.
+Start with the symptom you’re seeing:
+
+- [Wi-Fi is connected but there’s no internet](WiFi-Connected-but-No-Internet)
+- [DNS server is not responding](DNS-Server-Not-Responding)
+- [The connection keeps dropping](Internet-Keeps-Disconnecting)
 
 ---
 
@@ -12,18 +14,14 @@ rather than repeating it.
 
 Joining a Wi-Fi network does not establish that DNS, internet egress, and the
 destination service all work. First compare another device and another site;
-then use Network Doctor to identify the failed layer. Follow the
-[Wi-Fi connected but no internet guide](WiFi-Connected-but-No-Internet) for
-read-only checks and the next safe troubleshooting step.
+then use Network Doctor to identify the failed layer.
 
 ### The computer says DNS server not responding
 
 This does not necessarily mean the DNS server itself is down. A timeout may
 come from routing or filtering, while a completed lookup can still be followed
 by a TCP, TLS, or HTTP failure. Compare the configured resolver and the broader
-connection before changing DNS settings. Follow the
-[DNS server not responding guide](DNS-Server-Not-Responding) for read-only
-checks, per-platform configuration commands, and safe next steps.
+connection before changing DNS settings.
 
 ### The internet keeps disconnecting and recovering
 
@@ -31,9 +29,7 @@ First determine whether the device loses its Wi-Fi or Ethernet connection,
 whether every destination fails, and whether another device is affected at
 the same time. A passing speed test between outages does not identify the
 failure. Watch Mode can sample the connection over time, but it does not
-prove uninterrupted service between its measurements. Follow the
-[intermittent connectivity guide](Internet-Keeps-Disconnecting) to collect
-failures and recoveries and choose a safe next step.
+prove uninterrupted service between its measurements.
 
 ### A row says WARN. Is that a failure?
 
