@@ -212,8 +212,10 @@ section.
 ## `incomplete`: the chain did not finish
 
 A probe has no result. You quit before it finished, or the run was interrupted.
-Rerun it. If it happens repeatedly, that is worth an issue; include a `--json`
-run.
+Rerun it. If it keeps happening, open an issue with your Network Doctor version,
+operating system, and steps to reproduce it. Don’t post raw `--json` output: it may
+contain private network details. If more evidence is needed, review a partially
+redacted `--support` report before sharing it.
 
 ---
 
