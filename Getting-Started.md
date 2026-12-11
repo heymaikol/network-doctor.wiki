@@ -1,9 +1,8 @@
 # Getting Started
 
-This page gets you from nothing to a diagnosis you can act on. It deliberately
-does not list every flag; `netdoc --help` and the
-[man page](https://github.com/heymaikol/network-doctor/blob/main/packaging/netdoc.1)
-do that, and they are generated from and tested against the real command.
+Run your first diagnosis below. For more options, see the
+[command and flag reference](https://networkdoctor.dev/docs/reference/#usage-details)
+or run `netdoc --help`.
 
 ## 1. Install
 
@@ -23,6 +22,9 @@ Confirm what you have:
 netdoc --version
 ```
 
+Using the Windows ZIP? Run `.\netdoc.exe --version` in PowerShell from the
+extracted folder.
+
 Releases carry signed build attestations. If you care about verifying the bytes
 you downloaded, the README's
 [Verify your download](https://github.com/heymaikol/network-doctor/blob/main/README.md#verify-your-download)
@@ -34,6 +36,9 @@ There are two useful first commands, and they answer different questions.
 
 On a restricted network? These commands can make external requests.
 See [how to limit reference checks](https://networkdoctor.dev/docs/reference/#usage-details).
+
+For the Windows ZIP, run `.\netdoc.exe` for the first example or
+`.\netdoc.exe github.com` for the second, from that same PowerShell folder.
 
 ```sh
 netdoc
