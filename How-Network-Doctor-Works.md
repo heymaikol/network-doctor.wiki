@@ -13,29 +13,17 @@ Only a genuine prerequisite blocks a probe. Everything else runs anyway.
 
 ## The probe graph
 
-```mermaid
-graph LR
-  IF["Interface"]
-
-  IF --> INET["Internet<br/>(TCP egress)"]
-  IF --> QUIC["QUIC / UDP 443"]
-  IF --> PROXY["Internet<br/>(env proxy)"]
-  IF --> EDNS["DNS<br/>(encrypted DoH/DoT)"]
-  IF --> PUB["DNS<br/>(public resolver)"]
-  IF --> WIFI["Wi-Fi network"]
-  IF --> DNS["DNS"]
-
-  DNS --> TCP["TCP (target)"]
-  DNS --> HTTP["HTTP :80"]
-  TCP --> PMTU["Path MTU"]
-  TCP --> TLS["TLS"]
-  TLS --> HTTPS["HTTPS"]
-  TCP --> BANNER["SSH / SMTP banner"]
-```
-
-Read the fan-out from `Interface` as the important part. Six of those branches
-are deliberately **independent of DNS**, which is what keeps "DNS is down but the
-internet is up" a diagnosable state rather than a dead end.
+- **Interface first.** The TCP egress, QUIC, proxy, encrypted DNS, public DNS
+  (when enabled), and Wi-Fi checks do not wait for the system DNS result. A
+  failing DNS row does not stop those branches; some may still perform their
+  own lookups.
+- **Target next.** A hostname needs an address before Network Doctor can try
+  the target TCP connection. An IP address skips the name lookup. A successful
+  TCP connection can lead to Path MTU, TLS, or a protocol banner, depending on
+  the target.
+- **HTTP uses the path being checked.** HTTPS follows TLS. An HTTP target
+  follows its TCP check. The separate plain HTTP port-80 check for an HTTPS
+  target follows address lookup so a failure on the HTTPS port does not stop it.
 
 Which rows actually appear depends on the target. With no target you get the
 generic branches only. With a target, the protocol rows are chosen by the port
