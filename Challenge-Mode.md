@@ -17,7 +17,9 @@ challenges without starting one:
 netdoc-sim starters fundamentals
 ```
 
-When your machine supports the simulator and you’re ready to play, run:
+Run `netdoc-sim capabilities` to check
+[Linux simulator requirements](https://networkdoctor.dev/docs/simulation/#requirements-and-safety).
+If your system is supported, start a challenge:
 
 ```sh
 netdoc-sim challenge -starter fundamentals
