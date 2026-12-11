@@ -32,13 +32,14 @@ section has the `gh attestation verify` invocation.
 
 ## 2. Run it
 
-There are two useful first commands, and they answer different questions.
+Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
+The two commands below answer different questions.
 
 On a restricted network? These commands can make external requests.
 See [how to limit reference checks](https://networkdoctor.dev/docs/reference/#usage-details).
 
-For the Windows ZIP, run `.\netdoc.exe` for the first example or
-`.\netdoc.exe github.com` for the second, from that same PowerShell folder.
+For the Windows ZIP, open PowerShell in the extracted folder. Run
+`.\netdoc.exe` or `.\netdoc.exe github.com` instead.
 
 ```sh
 netdoc
