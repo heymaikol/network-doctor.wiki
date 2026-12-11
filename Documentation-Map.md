@@ -104,20 +104,13 @@ which is right for explanation and wrong for reference.
 
 ## Adding documentation: which surface?
 
-```mermaid
-graph TD
-  START["New documentation"] --> Q1{"Would it be wrong<br/>if the code changed<br/>and it did not?"}
-  Q1 -->|Yes| Q2{"Is it a flag,<br/>default, or exit code?"}
-  Q1 -->|No| Q4{"Is it explanation,<br/>orientation, or a<br/>worked example?"}
-  Q2 -->|Yes| CLI["CLI help + man page<br/>+ completions<br/>all three, tests enforce it"]
-  Q2 -->|No| Q3{"Simulator internals?"}
-  Q3 -->|Yes| SIM["docs/simulation.md"]
-  Q3 -->|No| RM["README.md"]
-  Q4 -->|Yes| WIKI["This wiki"]
-  Q4 -->|No| CODE["A comment beside the code"]
-```
+- **Flags, defaults, and exit codes:** update CLI help, the man page, and completions.
+- **Other details that change with the code:** use `docs/simulation.md` for
+  simulator internals and the README for other project reference.
+- **Explanation, orientation, and worked examples:** use this wiki.
+- **A detail needed only to understand the implementation:** explain it beside the code.
 
-One extra rule for the left branch: adding a `netdoc-sim` flag or command means
+One extra rule for the simulator: adding a `netdoc-sim` flag or command means
 updating the man page **and all six completion files** in the same commit.
 `TestShippedSurfacesDeclareExactlyTheRealCommands` and its per-flag sibling will
 fail the build otherwise, which is the mechanism working, not an obstacle.
