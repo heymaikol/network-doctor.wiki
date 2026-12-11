@@ -6,52 +6,27 @@ diagram, and where the shape is awkward it says so.
 
 ## Package layering
 
-Five internal packages on three layers, and two binaries built on top of them.
-Dependencies point **down** only.
+Internal package dependencies point **down** only. These examples show how
+the two binaries keep their responsibilities separate:
 
-```mermaid
-graph TD
-  MAIN["main (repo root)<br/>→ the netdoc binary"]
-  CMD["cmd/netdoc-sim<br/>→ the netdoc-sim binary"]
-
-  UI["internal/ui<br/>Bubble Tea, rendering, tool jobs"]
-  SIM["internal/simulation<br/>virtual networks, hunts, challenges"]
-  DIAG["internal/diagnostic<br/>target parsing, probes, verdicts"]
-  REP["internal/report<br/>JSON report shape"]
-  SAFE["internal/textsafe<br/>sanitises untrusted text"]
-
-  MAIN --> UI
-  MAIN --> DIAG
-  MAIN --> REP
-  MAIN --> SAFE
-  CMD --> SIM
-  CMD --> SAFE
-  UI --> DIAG
-  UI --> SAFE
-  SIM --> DIAG
-  SIM --> REP
-  SIM --> SAFE
-  DIAG --> SAFE
-```
-
-Note what is *not* there: no edge between `ui` and `simulation` in either
-direction, and nothing pointing upward. `internal/diagnostic` does not import
-`internal/report` either; the flattening from probe results into the JSON shape
-happens in `main`, and the simulator does its own.
-
-| Layer | Packages | Rule |
+| Layer | Examples | Role |
 |---|---|---|
-| 0 | `internal/textsafe`, `internal/report` | Dependency-free leaves. |
-| 1 | `internal/diagnostic` | Network semantics. Knows nothing about terminals. |
-| 2 | `internal/ui`, `internal/simulation` | **Peers.** Neither may depend on the other. |
+| 0 | `internal/textsafe`, `internal/report` | Shared foundations. |
+| 1 | `internal/diagnostic` | Network semantics, without terminal rendering. |
+| 2 | `internal/simulation` | Virtual networks, hunts, and challenges. |
+| 3 | `internal/ui` | Terminal interaction and rendering. |
+| 4 | `internal/app` | Connects the command modes and builds reports. |
+
+The UI and simulator do not depend on each other. The diagnostic package does
+not import the JSON report shape.
 
 Two consequences worth stating plainly:
 
 - **`internal/diagnostic` must never import `internal/ui`.** Network semantics go
   in `diagnostic`; interaction and rendering go in `ui`. This is what lets the
   simulator run the diagnosis engine without a terminal.
-- **`internal/simulation` never links into `netdoc`.** It is imported by
-  `cmd/netdoc-sim` alone. The simulator is a second binary, not a second product.
+- **`internal/simulation` never links into `netdoc`.** The simulator command is
+  `cmd/netdoc-sim`. The simulator is a second binary, not a second product.
 
 This is not a convention, it is enforced. `architecture_test.go` in the
 repository root parses the imports of every production file under `internal/` and
@@ -62,17 +37,6 @@ edge is checked.
 ## Flow 1: probes → evidence → diagnosis
 
 This is the core of `netdoc`, and it is genuinely this simple.
-
-```mermaid
-graph LR
-  T["Target string<br/>host:port, URL, IP"] --> P["ParseTarget"]
-  P --> B["BuildProbes<br/>assemble the DAG"]
-  B --> S["Probe selection<br/>--check / --skip"]
-  S --> R["RunAll<br/>execute the DAG"]
-  R --> RES["map[ProbeID]ProbeResult<br/>the evidence"]
-  RES --> D["Diagnose<br/>summary + verdict"]
-  D --> OUT["TUI rows<br/>or JSON report"]
-```
 
 **1. Parse.** `ParseTarget` has two independent axes: the **port** (explicit
 `:port` beats a scheme default beats 443) and the **protocol rows** (an explicit
@@ -108,9 +72,8 @@ dependencies' outputs, never the live results map. A failed or skipped
 dependency records `SkipPrereq` synchronously, so a chain of doomed probes
 resolves without ever spawning a goroutine.
 
-The TUI scheduler in `internal/ui` implements the same semantics for the
-interactive path. `RunAll` is the headless one used by `--json` and by the
-simulator.
+The interactive path schedules probes from the UI. The simulator normally
+runs the real binary; its optional lab path also calls `RunAll` directly.
 
 **5. The evidence.** The result of the whole DAG is `map[ProbeID]ProbeResult`.
 `ProbeResult` carries the typed facts (status, an optional stable `Cause`,
@@ -123,14 +86,14 @@ Every probe's human-readable fields pass through `internal/textsafe` on the way
 out, so a hostile server's banner cannot inject terminal escapes into your
 terminal.
 
-**6. Diagnose.** `Diagnose(target, order, results)` returns `(summary, verdict)`.
-It is a pure function over the results map, with no I/O, no clock, no network. It has
+**6. Diagnose.** `Interpret(target, order, results)` returns a structured
+diagnosis with the summary, verdict, and supporting findings. It does not run probes. It has
 two modes: a truth table over egress/DNS/proxy state for generic runs, and a walk
 up the protocol stack (DNS → TCP → TLS → HTTP → banner) reporting the first rung
 that broke for targeted runs. Case order is significant and commented as such,
 because several cases overlap.
 
-**7. Render.** `internal/ui` draws rows; `main.go`'s `buildReport` flattens the
+**7. Render.** `internal/ui` draws rows; `internal/app` builds a report from the
 same results into `internal/report`'s stable JSON shape. Both read the same typed
 results, and there is no second diagnosis path.
 
@@ -140,20 +103,11 @@ results, and there is no second diagnosis path.
 *builds* a network whose fault is known by construction, then grades `netdoc`'s
 diagnosis against that.
 
-```mermaid
-graph TD
-  SC["Scenario<br/>YAML: topology, faults, tests, expect"] --> VAL["Validate<br/>before any namespace exists"]
-  VAL --> PREP["Backend.Prepare<br/>user + net + mount namespaces"]
-  PREP --> FAULT["ApplyFaults"]
-  FAULT --> T0(("T0"))
-  T0 --> SCHED["Scheduler<br/>timed faults"]
-  T0 --> TESTS["Run netdoc, unmodified,<br/>inside the client node"]
-  TESTS --> EV["Collect evidence<br/>from kernel + services"]
-  SCHED --> EV
-  EV --> CMP["Compare diagnosis<br/>against evidence"]
-  CMP --> REPT["Report<br/>text or JSON"]
-  EV --> CLEAN["Cleanup<br/>namespaces released"]
-```
+The simulator validates the YAML before creating namespaces. It then prepares
+the environment and applies the initial faults before starting the test clock.
+Timed faults can run alongside tests. Each ordinary test compares the diagnosis
+with its scenario expectations. The simulator stops the fault scheduler before
+collecting final evidence or tearing the environment down.
 
 The structure that makes this trustworthy:
 
@@ -172,12 +126,10 @@ nftables counters, and route tables are read back from inside the node *after*
 the probes ran. Reachability is measured by the node holder making its own dials
 from inside its own namespace.
 
-**The evidence path never reads the diagnosis.** This is the invariant the whole
-design rests on. Observations independent of `netdoc` establish truth; the
-diagnosis is then graded against that truth. Nothing derived from `netdoc`'s
-report is stored as simulator evidence, which is why no evidence field carries a
-diagnosis verdict, and why simulator evidence is *able* to contradict `netdoc`.
-That is the point of having it.
+**Scoring does not use the diagnosis to establish what happened.** Hunts and
+Challenge Mode establish the observed result from independent simulator
+observations. The diagnosis can disagree with that result; it cannot determine
+it. The report may also include diagnostic timing as supplementary context.
 
 **Teardown is structural, not best-effort.** Node processes carry
 `PDEATHSIG=SIGKILL`; when the owning process exits, the kernel reclaims their
@@ -189,17 +141,8 @@ cancellation, under a detached context with its own deadline.
 
 Hunts and Challenge Mode are the same machinery with different contestants.
 
-```mermaid
-graph LR
-  BASE["Known-good<br/>control scenario"] --> MUT["Mutation operator<br/>seeded, deterministic"]
-  MUT --> RUN["Ordinary simulation run"]
-  RUN --> OBS["observed<br/>reads simulator evidence only"]
-  RUN --> RECOG["recognized<br/>reads one diagnosis only"]
-  OBS --> JUDGE{"Compare"}
-  RECOG --> JUDGE
-  HUMAN["Human answer<br/>challenge only"] --> JUDGE
-  JUDGE --> RESULT["Finding, or match-up result"]
-```
+A Hunt uses a seed to repeatably mutate a base scenario, then runs it through
+the ordinary simulator.
 
 The oracle keeps two halves rigidly apart, and this separation is the thing to
 understand:
