@@ -116,6 +116,8 @@ restarting the router is one option. The demo also shows `d` for a DNS
 lookup with `dig` and `cat /etc/resolv.conf` to inspect the Linux resolver.
 Use `R` to retest or `w` to save a local report. Review it before sharing.
 
+[Download the demo video (MP4)](https://networkdoctor.dev/assets/hero.mp4).
+
 ## 4. Inspect your DNS configuration without changing it
 
 The exact configuration screen differs by operating system. These commands
