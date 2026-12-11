@@ -35,8 +35,7 @@ section has the `gh attestation verify` invocation.
 Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
 The two commands below answer different questions.
 
-On a restricted network? These commands can make external requests.
-See [how to limit reference checks](https://networkdoctor.dev/docs/reference/#usage-details).
+By default, both commands can contact services on the internet. On a restricted network, add `--no-reference-egress --public-dns=` after `netdoc` (or `.\netdoc.exe` on Windows) to skip built-in online checks and the public DNS comparison. Your computer’s DNS server and any target you name may still receive requests. See [what these flags change](https://networkdoctor.dev/docs/reference/#usage-details).
 
 For the Windows ZIP, open PowerShell in the extracted folder. Run
 `.\netdoc.exe` or `.\netdoc.exe github.com` instead.
