@@ -6,32 +6,30 @@ to a diagnosis, and then Network Doctor takes a shot at the exact same problem.
 Both answers are graded against the simulator's independently observed ground
 truth.
 
-It is the hunt with the contestants swapped: instead of the oracle grading
-`netdoc` alone, a person diagnoses the network first, and both answers are judged
-against the same evidence.
-
 ## Playing your first one
 
-**On macOS or Windows**, start a container runtime that can run Linux containers,
-then follow the [Challenge Mode container instructions](https://networkdoctor.dev/docs/simulation/#running-it-in-a-container).
-The first image pull needs internet access. The challenge itself runs inside the
-simulated network.
+Not ready to run anything? [See what happens in a session](#the-session).
 
-**On Linux**, if your install includes `netdoc-sim`, start a challenge:
+**On Linux**, if your install includes `netdoc-sim`, list the beginner
+challenges without starting one:
 
 ```sh
-netdoc-sim challenge
+netdoc-sim starters fundamentals
 ```
 
-You can also use the container on Linux.
+When your machine supports the simulator and you’re ready to play, run:
+
+```sh
+netdoc-sim challenge -starter fundamentals
+```
+
+**On macOS or Windows**, follow the
+[Challenge Mode container instructions](https://networkdoctor.dev/docs/simulation/#running-it-in-a-container).
+You’ll need a runtime that can run Linux containers and internet access for the
+first image pull. The challenge itself runs in the simulated network. Linux
+users can also use the container.
 
 ## The session
-
-One command runs the entire session, and that is a deliberate design choice: a
-simulated network only exists while the process holding its namespaces does.
-`start` / `shell` / `diagnose` subcommands would need a daemon and a state file,
-and would make it possible for you and `netdoc` to be handed **different**
-networks.
 
 1. **The briefing.** Names the machine you are standing on and the host you were
    asked about.
@@ -43,6 +41,12 @@ networks.
    shell, `q` gives up.
 4. **The reveal.** Ground truth, the evidence behind it, your answer, Network
    Doctor's answer, how long you took, and who got it right.
+
+One command runs the entire session, and that is a deliberate design choice: a
+simulated network only exists while the process holding its namespaces does.
+`start` / `shell` / `diagnose` subcommands would need a daemon and a state file,
+and would make it possible for you and `netdoc` to be handed **different**
+networks.
 
 ### The target host is real
 
