@@ -5,6 +5,8 @@ Start with the symptom you’re seeing:
 - [Wi-Fi is connected but there’s no internet](WiFi-Connected-but-No-Internet)
 - [DNS server is not responding](DNS-Server-Not-Responding)
 - [The connection keeps dropping](Internet-Keeps-Disconnecting)
+- [The VPN is connected but websites won’t load](VPN-Connected-but-Websites-Wont-Load)
+- [Ping works but websites won’t load](Ping-Works-but-Websites-Wont-Load)
 
 ---
 
