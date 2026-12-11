@@ -12,25 +12,18 @@ against the same evidence.
 
 ## Playing your first one
 
-**On macOS, Windows, or Linux**, one container image is the whole install: no
-clone, no Go toolchain, no namespace knowledge, and nothing on your real network
-is touched. The exact image name and run flags are in the README's
-[Challenge Mode section](https://github.com/heymaikol/network-doctor/blob/main/README.md#think-you-can-beat-network-doctor)
-and in
-[`docs/simulation.md`](https://github.com/heymaikol/network-doctor/blob/main/docs/simulation.md#running-it-in-a-container);
-both are tested against the real image, which is why they are not duplicated here.
+**On macOS or Windows**, start a container runtime that can run Linux containers,
+then follow the [Challenge Mode container instructions](https://networkdoctor.dev/docs/simulation/#running-it-in-a-container).
+The first image pull needs internet access. The challenge itself runs inside the
+simulated network.
 
-That is the **real** Linux namespace simulator running inside a Linux container,
-not a macOS or Windows imitation of it.
-
-**On Linux**, any package installs `netdoc-sim` and it runs natively:
+**On Linux**, if your install includes `netdoc-sim`, start a challenge:
 
 ```sh
-netdoc-sim challenge                        # draw one and play it
+netdoc-sim challenge
 ```
 
-That single command with no arguments is the whole of what a first-time player
-needs.
+You can also use the container on Linux.
 
 ## The session
 
@@ -243,13 +236,10 @@ Doctor can already do.**
 
 The pipeline is one-directional and never loops back:
 
-```mermaid
-graph TD
-  A["Simulator injects a fault"] --> B["Independent evidence proves<br/>it reached live traffic"]
-  B --> C["Observed truth names<br/>the real condition"]
-  C --> D["Network Doctor produces<br/>its diagnosis"]
-  D --> E["The judge compares<br/>the diagnosis with the truth"]
-```
+1. The simulator injects a fault.
+2. Independent evidence confirms the fault affected simulated traffic and establishes what happened.
+3. Network Doctor runs on the same simulated network without seeing the answer.
+4. The judge compares its diagnosis with the independently observed result.
 
 A fault becomes challengeable when it passes four tests:
 
