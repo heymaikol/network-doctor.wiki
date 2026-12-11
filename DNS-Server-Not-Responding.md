@@ -111,8 +111,8 @@ passes, but DNS cannot find the printer's address, so later target checks are
 skipped. That does not tell you whether the name is missing or the resolver
 has a problem.
 
-Check the spelling first. If it is correct and your router handles DNS,
-restarting the router is one option. The demo also shows `d` for a DNS
+Check the spelling first. If it’s right, try the same name from another device
+on the same network before changing any settings. The demo also shows `d` for a DNS
 lookup with `dig` and `cat /etc/resolv.conf` to inspect the Linux resolver.
 Use `R` to retest or `w` to save a local report. Review it before sharing.
 
