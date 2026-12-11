@@ -7,19 +7,8 @@ do that, and they are generated from and tested against the real command.
 
 ## 1. Install
 
-Pick your platform from the
-[README's install section](https://github.com/heymaikol/network-doctor/blob/main/README.md#install).
-The exact package names, taps, buckets, and repository URLs live there because
-they change with releases.
-
-The short version:
-
-- **Windows**: Scoop (from the project bucket).
-- **macOS**: Homebrew.
-- **Linux**: Downloadable `.deb`/`.rpm`/`.apk` packages. The former Fedora
-  COPR repository is not updated by the release workflow.
-- **Arch Linux**: [Community AUR package](https://aur.archlinux.org/packages/network-doctor).
-- **Anywhere with Go**: `go install`, or build from a clone.
+Choose your platform in the [installation guide](https://networkdoctor.dev/docs/installation/).
+Already installed? [Run your first diagnosis](#2-run-it).
 
 Two things worth knowing before you install:
 
@@ -42,6 +31,9 @@ section has the `gh attestation verify` invocation.
 ## 2. Run it
 
 There are two useful first commands, and they answer different questions.
+
+On a restricted network? These commands can make external requests.
+See [how to limit reference checks](https://networkdoctor.dev/docs/reference/#usage-details).
 
 ```sh
 netdoc
