@@ -104,6 +104,18 @@ For more detail on what each row means, see
 [Understanding Your Diagnosis](Understanding-Your-Diagnosis#dns-the-name-did-not-resolve)
 and [Troubleshooting and FAQ](Troubleshooting-and-FAQ).
 
+### Read the homepage demo
+
+The video runs `netdoc printer.invalid` on Linux. Its general internet check
+passes, but DNS cannot find the printer's address, so later target checks are
+skipped. That does not tell you whether the name is missing or the resolver
+has a problem.
+
+Check the spelling first. If it is correct and your router handles DNS,
+restarting the router is one option. The demo also shows `d` for a DNS
+lookup with `dig` and `cat /etc/resolv.conf` to inspect the Linux resolver.
+Use `R` to retest or `w` to save a local report. Review it before sharing.
+
 ## 4. Inspect your DNS configuration without changing it
 
 The exact configuration screen differs by operating system. These commands
