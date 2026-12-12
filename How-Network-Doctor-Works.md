@@ -44,23 +44,22 @@ configured proxy. So a corporate network where nothing works except through
 `HTTPS_PROXY` reports *"online via proxy"* rather than *"offline"*: direct
 egress fails, the proxy row passes, and the summary says so.
 
-**System DNS vs. public DNS.** The second-opinion row queries a fixed public
-resolver directly. If it disagrees with your system resolver, that is evidence of
-split-horizon DNS or filtering, reported as a **Warn**, never a Fail, because
-disagreement is not by itself an error. If the public resolver cannot be reached
-at all, the row is N/A rather than a failure.
+**System DNS vs. public DNS.** The public DNS row asks a second resolver
+directly. To compare both answers, use an explicit final dot, as in
+`example.com.` A disagreement is a **Warn**, not proof that either answer
+is wrong. Work networks and VPNs can intentionally return different answers;
+filtering can also explain the difference. Without a usable public answer,
+the row can show N/A rather than failing the run.
 
-**Plaintext DNS vs. encrypted DNS.** Encrypted DNS hangs off the *interface*, not
-off the plaintext DNS row, because they are separate network capabilities. A
-network can happily carry port-53 DNS while blocking DoH and DoT, which is
-exactly the shape of "my terminal resolves fine but my browser cannot." The row
-never falls back to port 53; falling back would answer a different question.
+**Plaintext DNS vs. encrypted DNS.** These are separate checks. Ordinary DNS
+can work even if the encrypted DNS check cannot complete. That result does not
+tell you whether the network blocked the request. The encrypted check never
+tries plaintext DNS as a fallback; that would test something else.
 
-**TCP vs. QUIC.** TCP/443 working says nothing about UDP/443. The QUIC row
-completes a real, certificate-validated HTTP/3 handshake, so a successful local
-UDP send cannot masquerade as reachability. When TCP works and QUIC does not, the
-verdict is `degraded`, not broken: browsers fall back to TCP, and the symptom is
-usually slowness rather than an outage.
+**TCP vs. QUIC.** TCP/443 and QUIC over UDP/443 are separate tests. The QUIC
+check requires a certificate-validated QUIC handshake that negotiates HTTP/3
+with its reference endpoint, not just a successful local send. If TCP works but this handshake does not, apps that fall back to
+TCP may still work. The check does not identify what stopped the handshake.
 
 **Path MTU hangs off the TCP connect, not off any protocol row.** An MTU black
 hole breaks SSH and SMTP exactly as thoroughly as it breaks TLS, so attaching it
@@ -156,28 +155,19 @@ self-labelling filler. Under `--watch` that is 24 KiB every five seconds.
 
 ## What it contacts, and what it does not
 
-Three fixed third-party endpoints are involved, and it is reasonable to want to
-know about them:
+A normal run can contact external services, even without a target. The
+[Reference lists the destinations and what each check sends](https://networkdoctor.dev/docs/reference/#how-it-diagnoses).
 
-| Endpoint | Used by | What is sent |
-|---|---|---|
-| Well-known anycast `:443` addresses | Internet (TCP egress) | A TCP connect, IPv4 and IPv6 independently |
-| `connectivitycheck.gstatic.com` (Google) | Internet egress / captive portal, and QUIC | One small plain-HTTP `GET`, no body; and a QUIC handshake to UDP/443 with no application data |
-| `cloudflare-dns.com` at `1.1.1.1` / `2606:4700:4700::1111` (Cloudflare) | DNS (encrypted DoH/DoT) | One A query per transport, per pass |
+- **Turn off the public DNS second opinion:** use `--public-dns=`
+  to skip that query. Your system resolver and other checks stay enabled.
+- **Skip the built-in external checks as well:** use both `--no-reference-egress`
+  and `--public-dns=`. If you give Network Doctor a target, it can still
+  use the system's name lookup and contact that target.
 
-Notes that matter:
+These flags change **diagnostic traffic**. Saving a support report changes
+what gets written to the file, not what the diagnosis already sent.
 
-- The public-resolver row uses `8.8.8.8` by default. `--public-dns` changes it,
-  and `--public-dns ""` **removes the row entirely**, so no query is sent, and the
-  row is absent from both the TUI and the JSON. That is the switch for a strict
-  egress policy or a privacy requirement.
-- `--public-dns` governs *only* the DNS second opinion. It is never reinterpreted
-  as a DoH/DoT provider, and it does not change the egress or captive-portal
-  endpoints.
-- Every probe is bounded by a per-probe timeout (`--timeout` overrides it;
-  `netdoc --help` prints the default).
-- All of these ignore configured proxies, deliberately, because an environment proxy
-  carrying the encrypted-DNS request would prove nothing about encrypted DNS.
+Every probe has a time limit. To change it, see `--timeout` in `netdoc --help`.
 
 ## Where next
 
