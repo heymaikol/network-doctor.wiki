@@ -57,15 +57,52 @@ To check one site, run `netdoc example.com` with the affected hostname. The same
 
 ## 3. Read the first failed layer, not just the overall label
 
-| What the checks show | What that suggests | What to examine next |
-| --- | --- | --- |
-| No usable non-loopback interface | Network Doctor did not see an active interface it could use | Wi-Fi adapter state, airplane mode, connection status, local configuration |
-| Interface is up, but direct internet egress fails | Association to the local network did not establish reachability to the sampled public endpoints | Default route, local gateway, upstream connection, firewall or network policy |
-| Reference egress succeeds, but DNS for the target fails | Some outbound connectivity works, but the hostname did not resolve | Resolver configuration, captive portal, split DNS, mistyped hostname |
-| DNS resolves, but target TCP fails | An address was found, but a connection to that service did not complete | Target port, route, service availability, filtering, return path |
-| TCP connects, but TLS fails | A service accepted the connection, but secure setup did not complete | Certificate validation, hostname, interception, server settings |
-| HTTPS checks pass, but the browser fails | The sampled service checks worked at that moment | Browser proxy, extensions, redirects, another resource host, application behavior |
-| The environment proxy works, but direct egress does not | This network may require an approved proxy for outbound traffic | Authorized proxy configuration and network policy |
+<table class="verdict-matrix" role="table" aria-label="Wi-Fi diagnosis: what to check next">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">What the checks show</th>
+      <th scope="col" role="columnheader">What that suggests</th>
+      <th scope="col" role="columnheader">What to examine next</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader">No usable non-loopback interface</th>
+      <td role="cell">Network Doctor did not see an active interface it could use</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Wi-Fi adapter state, airplane mode, connection status, local configuration</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader">Interface is up, but direct internet egress fails</th>
+      <td role="cell">Association to the local network did not establish reachability to the sampled public endpoints</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Default route, local gateway, upstream connection, firewall or network policy</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader">Reference egress succeeds, but DNS for the target fails</th>
+      <td role="cell">Some outbound connectivity works, but the hostname did not resolve</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Resolver configuration, captive portal, split DNS, mistyped hostname</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader">DNS resolves, but target TCP fails</th>
+      <td role="cell">An address was found, but a connection to that service did not complete</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Target port, route, service availability, filtering, return path</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader">TCP connects, but TLS fails</th>
+      <td role="cell">A service accepted the connection, but secure setup did not complete</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Certificate validation, hostname, interception, server settings</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader">HTTPS checks pass, but the browser fails</th>
+      <td role="cell">The sampled service checks worked at that moment</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Browser proxy, extensions, redirects, another resource host, application behavior</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader">The environment proxy works, but direct egress does not</th>
+      <td role="cell">This network may require an approved proxy for outbound traffic</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Authorized proxy configuration and network policy</td>
+    </tr>
+  </tbody>
+</table>
 
 A failed TCP connection does not identify a firewall as the cause by itself.
 An HTTP response such as 403 or 503 also means something answered; it is not
