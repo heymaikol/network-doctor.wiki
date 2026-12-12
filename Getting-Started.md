@@ -1,91 +1,56 @@
 # Getting Started
 
-Run your first diagnosis below. For more options, see the
-[command and flag reference](https://networkdoctor.dev/docs/reference/#usage-details)
-or run `netdoc --help`.
+Run your first check, see what didn’t work, and find a next step.
 
 ## 1. Install
 
-Choose your platform in the [installation guide](https://networkdoctor.dev/docs/installation/).
+[Choose your installation method](https://networkdoctor.dev/docs/installation/).
+The package is called `network-doctor`; the command is `netdoc`.
 Already installed? [Run your first diagnosis](#2-run-it).
-
-Two things worth knowing before you install:
-
-- The project is called `network-doctor`; the **installed command is `netdoc`**.
-- Every **Linux** package installs a second command, `netdoc-sim`, at the same
-  version. That is the simulator, not part of diagnosing your network. macOS and
-  Windows downloads ship `netdoc` alone; see [Simulator Overview](Simulator-Overview).
-
-Confirm what you have:
 
 ```sh
 netdoc --version
 ```
 
-Using the Windows ZIP? Run `.\netdoc.exe --version` in PowerShell from the
-extracted folder.
-
-Releases carry signed build attestations. If you care about verifying the bytes
-you downloaded, the README's
-[Verify your download](https://github.com/heymaikol/network-doctor/blob/main/README.md#verify-your-download)
-section has the `gh attestation verify` invocation.
+**Windows ZIP:** In PowerShell, run `.\netdoc.exe --version` from the extracted folder.
 
 ## 2. Run it
 
 Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
-The two commands below answer different questions.
 
-By default, both commands can contact services on the internet. On a restricted network, add `--no-reference-egress --public-dns=` after `netdoc` (or `.\netdoc.exe` on Windows) to skip built-in online checks and the public DNS comparison. With no target, this restricted run does not test whether you can reach the internet. Your computer’s DNS server and any target you name may still receive requests. See [what these flags change](https://networkdoctor.dev/docs/reference/#usage-details).
+> **On a restricted network?** The commands below can contact online services.
+> Run `netdoc --no-reference-egress --public-dns=` to skip built-in online checks and the public DNS comparison. On the Windows ZIP, start the command with `.\netdoc.exe` instead.
+> Your DNS server and any target you name may still receive requests.
+> With no target, this restricted run does not test internet reachability.
+> [See what the flags change](https://networkdoctor.dev/docs/reference/#usage-details).
 
-For the Windows ZIP, open PowerShell in the extracted folder. Run
-`.\netdoc.exe` or `.\netdoc.exe github.com` instead.
+**Windows ZIP:** Run the commands below from the extracted folder, using `.\netdoc.exe` in place of `netdoc`.
+
+**Check this computer’s connection:**
 
 ```sh
 netdoc
 ```
 
-**No target, with default settings.** Checks the things that are true of your machine regardless of
-where you are going: is an interface up, can you reach the internet directly,
-does the environment proxy work, does DNS resolve, does encrypted DNS work, what
-Wi-Fi network are you on. This is the "is it me?" run.
+**Check the path to a specific site:** Replace `github.com` with the site giving you trouble.
 
 ```sh
 netdoc github.com
 ```
 
-**With a target.** Everything above, *plus* the path to that specific host: DNS
-for that name, a TCP connect, a TLS handshake, an HTTP response, and a path-MTU
-check. This is the "is it them?" run.
-
-The target can be a hostname, a hostname with a port, an IP literal, or a URL.
-The port and the scheme independently decide which protocol rows appear:
-`netdoc host:22` gets you SSH banner checks rather than TLS. `netdoc --help`
-prints the full target grammar.
-
 ## 3. Read the screen
 
-You get a list of rows. Each row is one probe, and each lands in one of five
-states:
+**Start with the summary.** If a row says **FAIL**, select it to see what Network Doctor observed and what to try. **SKIP** means it didn’t run, not that it failed.
 
 | State | Meaning |
 |---|---|
 | **✓ PASS** | It worked. |
-| **! WARN** | It worked but is impaired: high latency, one address family failing, an ambiguous source interface. **Warn is never a failure** and never changes the exit code. |
-| **✗ FAIL** | It did not work. |
-| **⊘ SKIP** | A prerequisite failed, so this was never attempted. |
-| **– N/A** | Does not apply here, for example DNS against an IP literal. |
+| **! WARN** | It worked, but something was impaired. |
+| **✗ FAIL** | It didn’t work. |
+| **⊘ SKIP** | A prerequisite failed, so the check didn’t run. |
+| **– N/A** | This check doesn’t apply. |
 
-Below the rows is a one-line **summary** in English and, in machine-readable
-runs, a **verdict**. The verdict is the part worth learning:
-[Understanding Your Diagnosis](Understanding-Your-Diagnosis) walks through each
-one and what to do about it.
-
-Select a failed row to see its **evidence** (what was actually observed) and a
-**fix hint** (what to try). Press `?` at any time for the full key cheatsheet;
-it is generated from the live keymap, so it is never out of date.
-
-Prefer Vim navigation? `netdoc --keys vim` adds `gg`/`G`, `ctrl+b`/`ctrl+f`, and
-`ctrl+u`/`ctrl+d` on top of the existing keys.
+[Understand the result](Understanding-Your-Diagnosis), or press `?` in the app for keyboard help.
 
 ## 4. Get proof, not just a verdict
 
@@ -179,6 +144,14 @@ The exact code table is in the README's
 [Exit codes](https://github.com/heymaikol/network-doctor/blob/main/README.md#exit-codes)
 section. The rule of thumb: `0` means nothing failed (warnings and skips are
 fine), `1` means something failed, `2` means you gave it bad arguments.
+
+## First-run details
+
+- **Verify a download:** Releases carry signed build attestations. See [Verify your download](https://github.com/heymaikol/network-doctor/blob/main/README.md#verify-your-download) for `gh attestation verify`.
+- **Linux packages:** They also install the matching `netdoc-sim` command for simulation. Mac and Windows downloads ship `netdoc` alone. See [Simulator Overview](Simulator-Overview).
+- **What a check can show:** With default settings and no target, Network Doctor checks local interfaces, direct internet reachability, proxy, DNS, encrypted DNS and Wi-Fi. A named target adds checks relevant to that destination, such as DNS, TCP, TLS, HTTP and path MTU. A target can be a hostname, a hostname with a port, an IP address, or a URL. The port or URL scheme can change which checks run. For example, `netdoc host:22` uses SSH banner checks rather than TLS.
+- **Status and controls:** WARN does not count as failure or change the exit code. Some checks don’t apply, such as DNS against an IP literal. Machine-readable output also includes a verdict. Use `netdoc --keys vim` for `gg`/`G`, `ctrl+b`/`ctrl+f` and `ctrl+u`/`ctrl+d`.
+- **Look up a command:** See the [command and flag reference](https://networkdoctor.dev/docs/reference/#usage-details) or run `netdoc --help`.
 
 ## Where next
 
