@@ -37,40 +37,23 @@ open-source terminal application for Linux, macOS, and Windows. It runs
 independent network checks and explains the evidence behind its findings.
 Ordinary diagnostics do not require root or administrator privileges.
 
-With `netdoc` installed, start without a target:
+**On a work or restricted network?** Follow your network's rules first. Start with local connection checks without built-in reference checks or the public DNS comparison:
+
+```sh
+netdoc --no-reference-egress --public-dns=
+```
+
+This cannot establish internet reachability. To check a specific site you are allowed to test, add its hostname to the same command. The run may still use your system resolver and contact the named host.
+
+**When external checks are allowed**, start without a target:
 
 ```sh
 netdoc
 ```
 
-This checks local interface state and general connectivity using Network
-Doctor's reference endpoints. It does not test your Wi-Fi password, signal
-strength, or router hardware, and a passing run cannot guarantee that every
-website works.
+This uses built-in reference endpoints and can query a public DNS resolver to sample general connectivity. It does not test your Wi-Fi password, signal strength, or router hardware; a pass does not guarantee every website works.
 
-Next, check a hostname that actually fails:
-
-```sh
-netdoc example.com
-```
-
-Replace `example.com` with the affected website's hostname. The targeted run
-adds DNS, TCP, TLS, HTTP, and other applicable evidence for that destination.
-Select a row to read what was observed and what to check next. If the site
-uses a different port or protocol, see the
-[command reference](https://networkdoctor.dev/docs/reference/) for exact
-target syntax.
-
-By default, Network Doctor also contacts its public reference endpoints to
-separate general connectivity from a destination-specific problem. If your
-network policy forbids those checks, you can omit them:
-
-```sh
-netdoc --no-reference-egress example.com
-```
-
-This limits the evidence available for interpreting the result. Follow your
-organization's rules about external network testing.
+To check one site, run `netdoc example.com` with the affected hostname. The same network rules apply. Select a row to see the evidence and next step. See the [command reference](https://networkdoctor.dev/docs/reference/#usage-details) for other ports and protocols.
 
 ## 3. Read the first failed layer, not just the overall label
 
@@ -136,6 +119,8 @@ does not reproduce a full browser session or prove that every embedded
 resource, login, or application request will succeed.
 
 ## 5. Capture a failure that comes and goes
+
+On a restricted network, add `--no-reference-egress --public-dns=` to the Watch and support-report commands below.
 
 If Wi-Fi remains connected but internet access drops for short periods, run
 a bounded Watch Mode session against the affected destination:
