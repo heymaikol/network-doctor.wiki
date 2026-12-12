@@ -4,33 +4,27 @@ Your VPN says **Connected**, but a website times out, a work application refuses
 
 A VPN can successfully establish its tunnel while DNS, routing, firewall policy, proxy settings, or the connection to a particular service still fails. The fastest way forward is to identify **which part of the connection works and where the evidence stops**.
 
-This guide starts with read-only checks. It does not require changing your VPN configuration.
+These checks do not change your VPN settings, but they send network requests. On a managed network, follow your organization’s testing rules and use only a destination you’re authorized to test.
 
 ## 1. Test the exact destination that's failing
 
 First, note a hostname that actually fails while the VPN is connected, such as `portal.example.com`. Do not substitute a public website if only an internal work service is affected.
 
-If you have [Network Doctor](https://networkdoctor.dev/docs/installation/) installed, run:
+If you have [Network Doctor](https://networkdoctor.dev/docs/installation/) installed and need to avoid its built-in reference services, run:
+
+```sh
+netdoc --no-reference-egress --public-dns= portal.example.com
+```
+
+Replace `portal.example.com` with the affected destination you’re allowed to test. The run can still use your system resolver and contact the destination. With the reference checks off, it has less evidence about general connectivity.
+
+If your network allows the built-in reference checks, run:
 
 ```sh
 netdoc portal.example.com
 ```
 
-Replace `portal.example.com` with your affected destination. The free, open-source `netdoc` terminal application works on Linux, macOS, and Windows. It checks connectivity layers independently and explains what it observed, what it could not establish, and what you might try next.
-
-On a managed network, follow your organization's testing rules. By default,
-Network Doctor also contacts its own public reference services to check general
-connectivity. To limit a run to the destination you chose and local network
-configuration, use:
-
-```sh
-netdoc --no-reference-egress portal.example.com
-```
-
-This omits the built-in reference checks, so the resulting diagnosis may have
-less evidence for distinguishing a local network problem from a target problem.
-
-You can also start with:
+If permitted, you can compare with a general connectivity check:
 
 ```sh
 netdoc
@@ -41,7 +35,7 @@ That checks your local networking and general internet access without selecting 
 If you are troubleshooting a non-HTTPS service, use its actual port, for example:
 
 ```sh
-netdoc server.example.com:22
+netdoc --no-reference-egress --public-dns= server.example.com:22
 ```
 
 The port changes which protocol checks apply. See [Getting Started](https://networkdoctor.dev/wiki/Getting-Started/) for how to read the results.
@@ -82,7 +76,7 @@ That difference can help narrow the fault. Both devices may be using different D
 If Network Doctor is installed on both machines and you are authorized to access the second one over SSH, it can also perform remote checks:
 
 ```sh
-netdoc --via other-machine portal.example.com
+netdoc --no-reference-egress --public-dns= --via other-machine portal.example.com
 ```
 
 Compare results for the same destination. A disagreement helps choose the next test, but it does not by itself prove which device or network is at fault.
@@ -92,7 +86,7 @@ Compare results for the same destination. A disagreement helps choose the next t
 If the problem disappears whenever you try to diagnose it, use Watch Mode:
 
 ```sh
-netdoc --watch portal.example.com
+netdoc --no-reference-egress --public-dns= --watch portal.example.com
 ```
 
 Keep the run bounded to a useful troubleshooting interval. Record when the application failed and compare that time with the checks. A passing run before or after the incident is not proof that the connection never failed.
@@ -102,7 +96,7 @@ Keep the run bounded to a useful troubleshooting interval. Record when the appli
 If you need help from IT or the service operator, Network Doctor can produce a support report locally:
 
 ```sh
-netdoc --support support.ndoc portal.example.com
+netdoc --no-reference-egress --public-dns= --support support.ndoc portal.example.com
 ```
 
 The application does not upload this file. **Review it before sharing**, even though it is designed for privacy-conscious support use. Diagnostic evidence may still reveal internal hostnames, IP addresses, or network characteristics.
