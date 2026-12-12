@@ -8,14 +8,47 @@ to check next; it does not assign blame.
 
 ## The six verdicts
 
-| Verdict | Meaning | What to check next |
-|---|---|---|
-| `ok` | The checks found no problem. | If symptoms continue, confirm you tested the right target and port. |
-| `degraded` | Some checks worked, but the run found an impairment or a less direct path. | Read the summary and the rows it points to. |
-| `dns` | The name did not resolve. | Check the hostname and the resolver results. |
-| `network` | The path is unavailable, or the target did not answer and the evidence cannot narrow down why. | Start with the interface, gateway, and egress rows. |
-| `service` | One target or protocol failed. | Read the failed row and check the route to that destination. |
-| `incomplete` | At least one check has no result yet. | Let the run finish, or retry if it was interrupted. |
+<table class="verdict-matrix" role="table" aria-label="The six verdicts">
+  <thead role="rowgroup">
+    <tr role="row">
+      <th scope="col" role="columnheader">Verdict</th>
+      <th scope="col" role="columnheader">Meaning</th>
+      <th scope="col" role="columnheader">What to check next</th>
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    <tr role="row">
+      <th scope="row" role="rowheader"><code>ok</code></th>
+      <td role="cell">The checks found no problem.</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>If symptoms continue, confirm you tested the right target and port.</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader"><code>degraded</code></th>
+      <td role="cell">Some checks worked, but the run found an impairment or a less direct path.</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Read the summary and the rows it points to.</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader"><code>dns</code></th>
+      <td role="cell">The name did not resolve.</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Check the hostname and the resolver results.</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader"><code>network</code></th>
+      <td role="cell">The path is unavailable, or the target did not answer and the evidence cannot narrow down why.</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Start with the interface, gateway, and egress rows.</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader"><code>service</code></th>
+      <td role="cell">One target or protocol failed.</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Read the failed row and check the route to that destination.</td>
+    </tr>
+    <tr role="row">
+      <th scope="row" role="rowheader"><code>incomplete</code></th>
+      <td role="cell">At least one check has no result yet.</td>
+      <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Let the run finish, or retry if it was interrupted.</td>
+    </tr>
+  </tbody>
+</table>
 
 In `--json`, the `verdict` field is separate from the human-readable `summary`.
 The TUI shows the summary below the checks.
