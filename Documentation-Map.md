@@ -1,7 +1,13 @@
 # Documentation Map
 
-Where documentation lives, and why. Read this before adding documentation
-anywhere, including to this wiki.
+Start with what you’re trying to do:
+
+- [Run your first diagnosis](Getting-Started).
+- [Read a result and choose what to try next](Understanding-Your-Diagnosis).
+- [Troubleshoot a symptom](Troubleshooting-and-FAQ).
+- [Look up an exact command or flag](https://networkdoctor.dev/docs/reference/#usage-details).
+
+Updating the docs? [Choose the right place to make the change](#adding-documentation-which-surface).
 
 ## The rule
 
