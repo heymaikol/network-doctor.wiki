@@ -18,32 +18,32 @@ to check next; it does not assign blame.
   </thead>
   <tbody role="rowgroup">
     <tr role="row">
-      <th scope="row" role="rowheader"><code>ok</code></th>
-      <td role="cell">The checks found no problem.</td>
+      <th scope="row" role="rowheader"><a href="#ok-the-checks-that-ran-found-no-problem"><code>ok</code></a></th>
+      <td role="cell">The checks that ran found no problem.</td>
       <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>If symptoms continue, confirm you tested the right target and port.</td>
     </tr>
     <tr role="row">
-      <th scope="row" role="rowheader"><code>degraded</code></th>
+      <th scope="row" role="rowheader"><a href="#degraded-it-works-but-something-is-impaired"><code>degraded</code></a></th>
       <td role="cell">Some checks worked, but the run found an impairment or a less direct path.</td>
       <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Read the summary and the rows it points to.</td>
     </tr>
     <tr role="row">
-      <th scope="row" role="rowheader"><code>dns</code></th>
+      <th scope="row" role="rowheader"><a href="#dns-the-name-did-not-resolve"><code>dns</code></a></th>
       <td role="cell">The name did not resolve.</td>
       <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Check the hostname and the resolver results.</td>
     </tr>
     <tr role="row">
-      <th scope="row" role="rowheader"><code>network</code></th>
+      <th scope="row" role="rowheader"><a href="#network-the-run-could-not-establish-a-usable-path"><code>network</code></a></th>
       <td role="cell">The path is unavailable, or the target did not answer and the evidence cannot narrow down why.</td>
       <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Start with the interface, gateway, and egress rows.</td>
     </tr>
     <tr role="row">
-      <th scope="row" role="rowheader"><code>service</code></th>
+      <th scope="row" role="rowheader"><a href="#service-a-target-or-protocol-failed"><code>service</code></a></th>
       <td role="cell">One target or protocol failed.</td>
       <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Read the failed row and check the route to that destination.</td>
     </tr>
     <tr role="row">
-      <th scope="row" role="rowheader"><code>incomplete</code></th>
+      <th scope="row" role="rowheader"><a href="#incomplete-the-chain-did-not-finish"><code>incomplete</code></a></th>
       <td role="cell">At least one check has no result yet.</td>
       <td role="cell"><span class="verdict-next-label" aria-hidden="true">Next: </span>Let the run finish, or retry if it was interrupted.</td>
     </tr>
