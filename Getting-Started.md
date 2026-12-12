@@ -1,6 +1,6 @@
 # Getting Started
 
-Run your first check, see what didn’t work, and find a next step. Already know the tool? [Find a command or flag](https://networkdoctor.dev/docs/reference/).
+Run your first check, see what didn’t work, and find a next step. Already know the tool? [Find a command or flag](https://networkdoctor.dev/docs/reference/#usage-details).
 
 ## 1. Install
 
@@ -23,10 +23,14 @@ installation instructions before trying the diagnosis.
 
 Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
 
-> **On a restricted network?** The commands below can contact online services.
-> Run `netdoc --no-reference-egress --public-dns=` to skip built-in online checks and the public DNS comparison. Use the Windows ZIP command below if you installed from the ZIP.
+> **On a restricted network? Start here.** The other examples can contact online services.
+>
+> - **Installed command:** `netdoc --no-reference-egress --public-dns=`
+> - **Windows ZIP:** In PowerShell in the extracted folder, run `.\netdoc.exe --no-reference-egress --public-dns=`.
+>
+> These commands skip the built-in online checks and the public DNS comparison.
 > Your DNS server and any target you name may still receive requests.
-> With no target, this restricted run does not test internet reachability.
+> With no target, these checks do not test internet reachability.
 > [See what the flags change](https://networkdoctor.dev/docs/reference/#usage-details).
 
 **Check this computer’s connection:**
@@ -49,7 +53,6 @@ netdoc github.com
 <ul>
 <li><strong>Check this computer’s connection:</strong> <code>.\netdoc.exe</code></li>
 <li><strong>Check a specific site:</strong> <code>.\netdoc.exe github.com</code>. Replace <code>github.com</code> with the site giving you trouble.</li>
-<li><strong>Use fewer external checks:</strong> <code>.\netdoc.exe --no-reference-egress --public-dns=</code>. Without a target, this does not test internet reachability.</li>
 </ul>
 </details>
 
