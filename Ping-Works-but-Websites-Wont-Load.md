@@ -18,29 +18,29 @@ Before changing DNS servers, turning off a firewall, or resetting your browser, 
 
 These differences matter. One broken website is not evidence that your entire internet connection is down. A corporate internal site may use DNS and routing that a public site does not.
 
-If you have [Network Doctor](https://networkdoctor.dev/docs/installation/) installed, diagnose the **same host** that fails:
+If you have [Network Doctor](https://networkdoctor.dev/docs/installation/) installed, diagnose the **same host** that fails. A normal run may also contact built-in references and a public DNS resolver.
+
+**On a work or restricted network?** Follow your network's rules first. Replace `example.com` with a host you are allowed to test:
+
+```sh
+netdoc --no-reference-egress --public-dns= example.com
+```
+
+This skips the built-in reference checks and public DNS comparison. It can still use the system resolver and contact the named target. Fewer checks leave less evidence about where the failure is. Keep both flags on later `netdoc` commands.
+
+**When those extra checks are allowed**, run:
 
 ```sh
 netdoc example.com
 ```
 
-Replace `example.com` with the affected hostname. Network Doctor is a free, open-source terminal application for Linux, macOS, and Windows. It checks several connection layers independently and explains the evidence behind the result.
-
-For a service using a nonstandard port, specify it:
+If the extra checks are allowed and the service uses a nonstandard HTTPS port, specify it:
 
 ```sh
 netdoc https://example.com:8443
 ```
 
-The explicit scheme selects HTTPS checks on that port. For exact target syntax and supported options, use `netdoc --help` or the [command reference](https://networkdoctor.dev/docs/reference/).
-
-Ordinary diagnostics do not need root access. By default, Network Doctor also contacts public reference endpoints to check general connectivity. On networks where outbound testing must be limited, use:
-
-```sh
-netdoc --no-reference-egress example.com
-```
-
-That removes the built-in reference checks but leaves less evidence for separating a local connectivity problem from one at the destination. Always follow your organization's testing rules.
+Ordinary diagnostics do not need root access. See the [command reference](https://networkdoctor.dev/docs/reference/#usage-details) for exact target syntax and network options.
 
 ## 2. Find the first layer without a successful result
 
@@ -91,7 +91,9 @@ Network Doctor is not a browser simulator. Its native target checks deliberately
 
 ## 5. Catch failures that come and go
 
-If the website fails intermittently, watch the same target for a bounded troubleshooting period:
+On a restricted network, add `--no-reference-egress --public-dns=` to either command below.
+
+If the failure comes and goes, watch the same target briefly:
 
 ```sh
 netdoc --watch example.com
