@@ -420,3 +420,10 @@ or a full report. If needed, review a partially redacted `--support` report
 and share only the smallest excerpt you’re authorized to make public. See
 [Development and Contributing](Development-and-Contributing#before-opening-an-issue)
 for help writing the issue.
+
+**Already shared something sensitive on GitHub?** Revoke or rotate exposed
+credentials. Remove sensitive text and file links from the post and, if possible,
+[delete revisions that expose them](https://docs.github.com/en/communities/moderating-comments-and-conversations/tracking-changes-in-a-comment#deleting-sensitive-information-from-a-comments-history).
+Removing a link can leave the file accessible; see
+[how to request attachment removal](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-anonymized-urls#removing-github-hosted-attachments).
+You can’t recall copies others already saved.
