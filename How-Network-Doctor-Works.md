@@ -98,60 +98,40 @@ to interpret rather than an input to the verdict.
 
 ### `network` vs. `service` is decided by evidence
 
-The most valuable thing the tool tells you is whose problem it is, and it refuses
-to guess. An unreachable target is blamed on the **service** only when direct
-egress *independently succeeded*, that is, only when there is proof the network
-works. With no working egress to compare against, the verdict is `network`,
-because accusing a host you never reached would be a guess.
+**`network`** means a connectivity prerequisite failed or the checks could
+not establish that it was met.
+**`service`** points to a failure tied to the tested destination or protocol.
+
+A separate working reference connection can show that one route works,
+even when the target does not answer. It does not prove that every route
+works or that the service owner is responsible. Use the affected checks and
+their details to decide what to test next.
 
 See [Understanding Your Diagnosis](Understanding-Your-Diagnosis) for what each
 verdict means in practice.
 
 ## Path MTU without root
 
-This is the probe most worth understanding, because it finds a fault the usual
-tools cannot see at all.
+A TCP connection can open successfully while larger transfers stall.
+Network Doctor checks this by writing up to 24 KiB and, where the system
+allows it, checking whether the peer acknowledged any of that data. A
+successful write by itself can mean the operating system only buffered it.
 
-**The symptom.** TCP connects fine, then the connection dies the moment either
-side sends a real packet. This is the classic tunnel / VPN / PPPoE mystery: a path
-MTU smaller than your interface's, on a path that also filters the ICMP that
-would have told you so. `ping` and `curl` cannot distinguish it from a hung
-server, and confirming it normally means raw sockets and the DF flag.
-
-**The trick.** The TCP handshake is the control. SYN and SYN-ACK are small enough
-to cross a narrowed link, so a completed connect already proves small packets get
-through. The probe then writes 24 KiB and asks the kernel **how much of it the
-peer has acknowledged.**
-
-Acknowledgement is the only proof of forward progress an ordinary socket can
-offer, and it is a strict one: TCP fills segments from the front of the payload,
-so nothing can be acknowledged unless a full-size packet crossed.
-
-| Observation | Result |
+| What the probe observed | Result |
 |---|---|
-| Some of the payload acknowledged | **Pass**: full-size packets cross |
-| Whole payload written, none acknowledged before the deadline | **Warn**: names the evidence and an MSS/MTU experiment |
-| Peer hangs up first | **N/A**: inconclusive, and it will not guess |
+| The peer acknowledged some of the data. | **Pass:** the transfer made progress. |
+| The full write received no acknowledgement before the deadline. | **Warn:** the transfer stalled during this check. |
+| The peer closed the connection first. | **N/A:** not enough evidence. |
+| Windows accepted the write, but acknowledgements are unavailable. | **N/A:** buffering does not prove delivery. |
 
-**Why a completed write is deliberately not the test.** Linux treats the send
-buffer size as an accounting hint rather than a ceiling, so a socket reporting an
-8 KiB buffer will still swallow a 24 KiB write whole without a byte reaching the
-wire, which is precisely what a black hole looks like from userspace. Linux and
-macOS therefore read the socket's outstanding send queue directly. Windows exposes
-no equivalent query and falls back to inferring delivery from the send buffer,
-and the row says so: on Windows this probe can miss a black hole, though the
-TLS/HTTP timeouts beside it still show up.
+The check never fails a run by itself. A write that stalls can still warn on
+Windows. A peer that stops reading can look like an MTU problem. A stalled write plus a timed-out protocol exchange
+can support a **probable** network-path problem, not identify the exact MTU.
+The reported interface MTU is context, not a path measurement.
 
-**It never Fails, on purpose.** A peer that accepts a connection and then stops
-reading stalls the write the same way, and a normal socket cannot discover the
-exact path MTU when ICMP is filtered. So the row reports what it saw: bytes
-written, bytes acknowledged, the TCP MSS when the OS exposes it, and the local
-interface MTU *as context, never as a measured path MTU*. Only when this write
-**and** a protocol exchange both time out does the overall verdict call it a
-probable network-path problem.
-
-This is the only probe that sends bulk data: 24 KiB per pass, of inert
-self-labelling filler. Under `--watch` that is 24 KiB every five seconds.
+[See the Path MTU reference](https://networkdoctor.dev/docs/reference/#path-mtu-without-root)
+for when Network Doctor sends this data, including the effect of Watch and
+the defaults for unknown protocols.
 
 ## What it contacts, and what it does not
 
