@@ -15,11 +15,12 @@ Participation is governed by the
 - Include the output of `netdoc --version`.
 - Include your OS, architecture, install method, target form, and the smallest
   sequence that reproduces the problem.
-- A `netdoc --json` run is usually the single most useful attachment, and
-  `failed_stage` alone often routes the report.
+- If helpful, share the first failed stage (`failed_stage`) or the smallest
+  reviewed excerpt that shows the problem.
 
-> **Review what you paste.** Reports and command output may contain internal
-> hostnames, IP addresses, usernames, and interface names.
+> **Public issues are public.** Don’t attach raw diagnostic output or a full
+> report. A local `--support` report is partially redacted, not anonymous.
+> Review the excerpt and share only what you’re authorized to make public.
 
 Suspected vulnerabilities go through a GitHub Security Advisory or the contact in
 [SECURITY.md](https://github.com/heymaikol/network-doctor/blob/main/SECURITY.md),
