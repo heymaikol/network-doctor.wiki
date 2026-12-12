@@ -35,7 +35,7 @@ section has the `gh attestation verify` invocation.
 Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
 The two commands below answer different questions.
 
-By default, both commands can contact services on the internet. On a restricted network, add `--no-reference-egress --public-dns=` after `netdoc` (or `.\netdoc.exe` on Windows) to skip built-in online checks and the public DNS comparison. Your computer’s DNS server and any target you name may still receive requests. See [what these flags change](https://networkdoctor.dev/docs/reference/#usage-details).
+By default, both commands can contact services on the internet. On a restricted network, add `--no-reference-egress --public-dns=` after `netdoc` (or `.\netdoc.exe` on Windows) to skip built-in online checks and the public DNS comparison. With no target, this restricted run does not test whether you can reach the internet. Your computer’s DNS server and any target you name may still receive requests. See [what these flags change](https://networkdoctor.dev/docs/reference/#usage-details).
 
 For the Windows ZIP, open PowerShell in the extracted folder. Run
 `.\netdoc.exe` or `.\netdoc.exe github.com` instead.
@@ -44,7 +44,7 @@ For the Windows ZIP, open PowerShell in the extracted folder. Run
 netdoc
 ```
 
-**No target.** Checks the things that are true of your machine regardless of
+**No target, with default settings.** Checks the things that are true of your machine regardless of
 where you are going: is an interface up, can you reach the internet directly,
 does the environment proxy work, does DNS resolve, does encrypted DNS work, what
 Wi-Fi network are you on. This is the "is it me?" run.
@@ -148,8 +148,8 @@ The full JSON schema, including every optional per-check field, is in the
 README's [JSON output](https://github.com/heymaikol/network-doctor/blob/main/README.md#json-output)
 section.
 
-> **Before you paste a report anywhere**, read it. Reports and tool output can
-> contain hostnames, internal IP addresses, usernames, and interface names.
+> **For public issues**, don’t attach raw diagnostic output or a full report.
+> See [what to share instead](Development-and-Contributing#before-opening-an-issue).
 
 ### The narrowed run
 
