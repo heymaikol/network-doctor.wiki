@@ -72,22 +72,13 @@ If ping replies but a website still will not open, follow the
 
 ### The QUIC row fails but everything else works
 
-TCP/443 works, UDP/443 does not, so something on the path filters QUIC. The verdict
-is `degraded`, not broken, because browsers and applications fall back to TCP
-automatically. The symptom is usually slower page starts, not an outage.
+The TCP check connected, but the QUIC handshake with the reference endpoint did not complete. That can reflect the UDP path, the endpoint, or a transient failure. It does not prove that a firewall blocked QUIC.
 
-A QUIC timeout says only that *this endpoint* did not complete the UDP/443
-exchange. It is not proof that a firewall was responsible, and Network Doctor does
-not claim otherwise.
+An application may fall back to TCP. A QUIC failure by itself does not establish a website outage.
 
 ### Encrypted DNS fails but `dig` works fine
 
-These are separate network capabilities, which is why they are separate rows
-hanging off the interface rather than one under the other. A network can carry
-ordinary port-53 DNS while blocking DoH and DoT.
-
-This is the shape of *"my terminal resolves fine but my browser cannot"*, since
-modern browsers try encrypted DNS first.
+`dig` and Network Doctor's encrypted DNS row test different things. The row tries DoH and DoT against a specific reference resolver; it does not test your configured resolver. A successful ordinary lookup does not say whether either encrypted exchange works.
 
 The row never falls back to port 53, since falling back would answer a different
 question. And note what it actually proves: a **correlated DNS exchange** over DoH
