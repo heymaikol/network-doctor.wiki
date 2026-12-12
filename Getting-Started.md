@@ -1,6 +1,6 @@
 # Getting Started
 
-Run your first check, see what didn’t work, and find a next step.
+Run your first check, see what didn’t work, and find a next step. Already know the tool? [Find a command or flag](https://networkdoctor.dev/docs/reference/).
 
 ## 1. Install
 
@@ -13,6 +13,11 @@ netdoc --version
 ```
 
 **Windows ZIP:** In PowerShell, run `.\netdoc.exe --version` from the extracted folder.
+
+You should see a version line like `netdoc 2.5.0` (your version may differ).
+That tells you the command starts, not that any network check passed.
+If the shell cannot find or recognize the command, go back to your
+installation instructions before trying the diagnosis.
 
 ## 2. Run it
 
