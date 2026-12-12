@@ -183,8 +183,10 @@ guessed**.
 
 ### `go install` gave me a command called `network-doctor`
 
-`go install` names the binary after the module. Rename it to `netdoc` if you like;
-everything else is identical. Packages install it as `netdoc` already.
+A bare module install names the command `network-doctor` (`network-doctor.exe`
+on Windows). Run that command as is, or use the [installation guide’s `cmd/netdoc`
+command](https://networkdoctor.dev/docs/installation/#install-from-source) to
+install it as `netdoc`.
 
 ### SSH login (`S`) will not accept my password on Windows
 
@@ -412,8 +414,9 @@ not a public issue.
 
 ## Still stuck?
 
-Open an issue with a `netdoc --json` run attached, your OS and architecture, and
-the smallest sequence that reproduces it. See
+Open an issue with your Network Doctor version, OS and architecture, and the
+shortest steps that reproduce the problem. Don’t attach raw diagnostic output
+or a full report. If needed, review a partially redacted `--support` report
+and share only the smallest excerpt you’re authorized to make public. See
 [Development and Contributing](Development-and-Contributing#before-opening-an-issue)
-for what makes a report actionable, and check what you paste for private
-hostnames and addresses first.
+for help writing the issue.
