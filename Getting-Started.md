@@ -19,12 +19,10 @@ netdoc --version
 Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
 
 > **On a restricted network?** The commands below can contact online services.
-> Run `netdoc --no-reference-egress --public-dns=` to skip built-in online checks and the public DNS comparison. On the Windows ZIP, start the command with `.\netdoc.exe` instead.
+> Run `netdoc --no-reference-egress --public-dns=` to skip built-in online checks and the public DNS comparison. Use the Windows ZIP command below if you installed from the ZIP.
 > Your DNS server and any target you name may still receive requests.
 > With no target, this restricted run does not test internet reachability.
 > [See what the flags change](https://networkdoctor.dev/docs/reference/#usage-details).
-
-**Windows ZIP:** Run the commands below from the extracted folder, using `.\netdoc.exe` in place of `netdoc`.
 
 **Check this computer’s connection:**
 
@@ -38,16 +36,28 @@ netdoc
 netdoc github.com
 ```
 
+
+<details>
+<summary>Windows ZIP: PowerShell commands</summary>
+
+<p>Open PowerShell in the folder you extracted. Run <strong>one</strong> of these commands:</p>
+<ul>
+<li><strong>Check this computer’s connection:</strong> <code>.\netdoc.exe</code></li>
+<li><strong>Check a specific site:</strong> <code>.\netdoc.exe github.com</code>. Replace <code>github.com</code> with the site giving you trouble.</li>
+<li><strong>Use fewer external checks:</strong> <code>.\netdoc.exe --no-reference-egress --public-dns=</code>. Without a target, this does not test internet reachability.</li>
+</ul>
+</details>
+
 ## 3. Read the screen
 
-**Start with the summary.** If a row says **FAIL**, select it to see what Network Doctor observed and what to try. **SKIP** means it didn’t run, not that it failed.
+**A run can finish with a failed check.** For example, Network Doctor 2.5.0 reported “The interface list could not be read; the link state is unknown.” That is a completed check result, not proof that the connection is down. Select a **FAIL** row to see what was observed and what to try next.
 
 | State | Meaning |
 |---|---|
 | **✓ PASS** | It worked. |
 | **! WARN** | It worked, but something was impaired. |
 | **✗ FAIL** | It didn’t work. |
-| **⊘ SKIP** | A prerequisite failed, so the check didn’t run. |
+| **⊘ SKIP** | The check didn’t run; it has no result. |
 | **– N/A** | This check doesn’t apply. |
 
 [Understand the result](Understanding-Your-Diagnosis), or press `?` in the app for keyboard help.
@@ -134,16 +144,11 @@ current set.
 
 ## Exit codes
 
-`netdoc` is designed to be used in a shell conditional:
-
-```sh
-netdoc github.com || echo "path to github is broken"
-```
-
-The exact code table is in the README's
-[Exit codes](https://github.com/heymaikol/network-doctor/blob/main/README.md#exit-codes)
-section. The rule of thumb: `0` means nothing failed (warnings and skips are
-fine), `1` means something failed, `2` means you gave it bad arguments.
+For a normal diagnosis, `0` means it finished and none of the checks that ran
+failed. `1` means a check failed or you quit before the diagnosis finished.
+A failed check does not tell you what caused it. If the command exits with
+`2`, read the error rather than treating it as a connectivity result. For comparisons and other modes, see the
+[full exit-code table](https://networkdoctor.dev/docs/reference/#exit-codes).
 
 ## First-run details
 
