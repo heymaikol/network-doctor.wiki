@@ -3,29 +3,27 @@
 You ran `netdoc`, you have rows and a summary. This page turns that into a next
 action.
 
-The single most useful field is the **verdict**, the summary expressed as one
-machine-readable word. It answers the question a person on a call-out actually
-asks: *is my network broken, or is theirs?*
+The **verdict** summarizes the evidence in one word. It helps you decide what
+to check next; it does not assign blame.
 
 ## The six verdicts
 
-| Verdict | Meaning | Whose problem |
+| Verdict | Meaning | What to check next |
 |---|---|---|
-| `ok` | Every check passed. | Nobody's |
-| `degraded` | Everything you asked for works, but some rung is impaired. | Usually nobody's, yet |
-| `dns` | The name did not resolve. | Resolver / config |
-| `network` | **The path is unavailable**: link down, no egress, or the target unreachable with nothing else proving the network usable. | Yours (or the path) |
-| `service` | **The path works, the far end does not.** | Theirs |
-| `incomplete` | A check has no result; the chain did not finish. | Neither, so rerun |
+| `ok` | The checks found no problem. | If symptoms continue, confirm you tested the right target and port. |
+| `degraded` | The requested connection works, but one or more checks warned. | Read the warning rows. |
+| `dns` | The name did not resolve. | Check the hostname and the resolver results. |
+| `network` | The path is unavailable, or the target did not answer and the evidence cannot narrow down why. | Start with the interface, gateway, and egress rows. |
+| `service` | One target or protocol failed. | Read the failed row and check the route to that destination. |
+| `incomplete` | A check did not finish. | Rerun the diagnosis. |
 
 In a `--json` run this is the `verdict` field, beside the human `summary`. In the
 TUI it is the sentence under the rows.
 
-> **The `network` / `service` split is decided by evidence, never by guesswork.**
-> An unreachable target is blamed on the service only when *direct egress
-> independently succeeded*, that is, only when there is proof your network
-> works. With no working egress to compare against, the verdict is `network`,
-> because accusing a host you never reached would be a guess.
+> If a TCP connection gets no answer, a passing direct-egress check only
+> shows that the reference destinations were reachable. Without a passing
+> check to compare against, this case yields `network` rather than `service`.
+> A passing check can still leave the target’s reachability uncertain.
 
 ---
 
@@ -174,17 +172,18 @@ under `cause`.
 
 ---
 
-<a name="service--the-path-works-the-far-end-does-not"></a>
+<a id="service--the-path-works-the-far-end-does-not" name="service--the-path-works-the-far-end-does-not"></a>
+<a id="service-the-path-works-the-far-end-does-not" name="service-the-path-works-the-far-end-does-not"></a>
 
-## `service`: the path works, the far end does not
+## `service`: a target or protocol failed
 
-This is the verdict that lets you stop debugging your own machine. The general
-internet was independently proven reachable, and this specific target still is
-not working.
+Use the failed row to distinguish a reachability problem from a TLS, HTTP or
+other protocol problem. Check the target and the route to it, including any
+VPN. The verdict does not show who owns the fault.
 
 | Row that failed | What it means | Likely cause |
 |---|---|---|
-| **TCP** | DNS resolved and the internet works, but the port does not answer. | Remote port closed, remote firewall, or VPN routing that does not cover this destination. |
+| **TCP** | DNS resolved, but the target port did not connect. | Remote port closed, firewall, or VPN routing that does not cover this destination. |
 | **TLS** | TCP connects, the handshake does not. | Expired or not-yet-valid certificate, hostname mismatch, untrusted issuer, clock skew, or a MITM proxy. |
 | **HTTPS** | TLS is fine, no HTTP response. | Application-layer block, or a proxy sitting in front. |
 | **HTTP** (on a TLS target) | HTTPS works but the plain `:80` endpoint does not. | The redirect endpoint is blocked or not served. Often harmless. |
@@ -232,15 +231,16 @@ Both of these are "I cannot reach the service." They have opposite fixes.
 ✗ TCP api.example.com:443
 ```
 
-Direct egress passed. So the network demonstrably works, and this one host does
-not answer. Verdict: **`service`**, from:
+The reference TCP egress check passed, but TCP to this host did not.
+Verdict: **`service`**, from:
 
 <!-- netdoc-output -->
 *"…is unreachable though DNS and the general internet work: remote port closed,
 firewall, or VPN routing."*
 
-Stop debugging your laptop; go ask whoever runs the service, or check whether
-your VPN covers that subnet.
+Check that the address and port are correct and that your VPN covers the
+destination. If the problem persists, share the failed TCP row with the service
+operator after reviewing it for sensitive details.
 
 **Case B**
 
