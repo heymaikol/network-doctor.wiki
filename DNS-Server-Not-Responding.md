@@ -106,16 +106,17 @@ and [Troubleshooting and FAQ](Troubleshooting-and-FAQ).
 
 ### Read the homepage demo
 
-The video runs `netdoc printer.invalid` on Linux. Its general internet check
-passes, but DNS cannot find the printer's address, so later target checks are
-skipped. That does not tell you whether the name is missing or the resolver
-has a problem.
+The video runs `netdoc printer.invalid` on Linux. `printer.invalid` is a
+deliberately invalid example name, not a real printer. The general internet
+check passes, but DNS cannot resolve that name, so later checks for that
+target are skipped. This result alone cannot tell you whether the name is
+missing or the resolver has a problem.
 
-The recording mentions restarting the router. First check the spelling and try
-the same name from another device on this network before restarting anything.
-The demo also shows `d` for a DNS
-lookup with `dig` and `cat /etc/resolv.conf` to inspect the Linux resolver.
-Use `R` to retest or `w` to save a local report. Review it before sharing.
+For a real name that fails, check its spelling and try another site that
+normally works on the same network. Keep required VPN and DNS settings in
+place. The screen offers `d` for a DNS lookup with `dig` and shows
+`cat /etc/resolv.conf` to inspect the Linux resolver. Use `R` to retest or
+`w` to save a local report. Review it before sharing.
 
 [Download the demo video (MP4)](https://networkdoctor.dev/assets/hero.mp4).
 
