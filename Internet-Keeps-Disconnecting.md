@@ -125,6 +125,8 @@ firewall. For example, DNS timeouts can be a *consequence* of lost egress, and
 one failed TCP connection does not establish why that service was unreachable.
 `WARN` is not a failure, and `SKIP` means a prerequisite prevented the check.
 
+**Example:** In Network Doctor’s DNS lab, the system DNS check failed while the independent internet TCP check passed. The target TCP check was skipped because the name did not resolve. Start with the configured resolver. This result does not identify who caused the failure.
+
 If an error specifically says the DNS server is not responding, follow the
 [DNS Server Not Responding?](DNS-Server-Not-Responding) guide. If a VPN is
 involved, see [VPN Connected but Websites Won't Load?](VPN-Connected-but-Websites-Wont-Load).
