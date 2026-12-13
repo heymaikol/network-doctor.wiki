@@ -22,39 +22,33 @@ installation instructions before trying the diagnosis.
 ## 2. Run it
 
 Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
+For Windows ZIP, open PowerShell in the extracted folder.
 
 > **On a restricted network? Start here.** The other examples can contact online services.
 >
 > - **Installed command:** `netdoc --no-reference-egress --public-dns=`
-> - **Windows ZIP:** In PowerShell in the extracted folder, run `.\netdoc.exe --no-reference-egress --public-dns=`.
+> - **Windows ZIP:** `.\netdoc.exe --no-reference-egress --public-dns=`
 >
 > These commands skip the built-in online checks and the public DNS comparison.
 > Your DNS server and any target you name may still receive requests.
 > With no target, these checks do not test internet reachability.
 > [See what the flags change](https://networkdoctor.dev/docs/reference/#usage-details).
 
-**Check this computer’s connection:**
+Choose one check.
 
-```sh
-netdoc
-```
+**This computer**
 
-**Check the path to a specific site:** Replace `github.com` with the site giving you trouble.
+- Installed command:<br />
+  `netdoc`
+- Windows ZIP:<br />
+  `.\netdoc.exe`
 
-```sh
-netdoc github.com
-```
+**One site** (replace `github.com` with the site giving you trouble)
 
-
-<details>
-<summary>Windows ZIP: PowerShell commands</summary>
-
-<p>Open PowerShell in the folder you extracted. Run <strong>one</strong> of these commands:</p>
-<ul>
-<li><strong>Check this computer’s connection:</strong> <code>.\netdoc.exe</code></li>
-<li><strong>Check a specific site:</strong> <code>.\netdoc.exe github.com</code>. Replace <code>github.com</code> with the site giving you trouble.</li>
-</ul>
-</details>
+- Installed command:<br />
+  `netdoc github.com`
+- Windows ZIP:<br />
+  `.\netdoc.exe github.com`
 
 ## 3. Read the screen
 
