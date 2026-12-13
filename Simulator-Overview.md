@@ -28,9 +28,11 @@ between a structured expectation and a structured report.
 
 ## Getting it
 
-**On Linux**, every package installs `netdoc-sim` beside `netdoc`, from the same
-release and at the same version. Nothing else to fetch. See the README's
-[Linux install section](https://github.com/heymaikol/network-doctor/blob/main/README.md#linux).
+**On Linux**, the [prebuilt Linux packages](https://networkdoctor.dev/docs/installation/#linux)
+(`.deb`, `.rpm`, and `.apk`) install matching versions of `netdoc` and
+`netdoc-sim`. Homebrew Core installs only `netdoc`. If you use Homebrew on
+Linux, [run the simulator in a container](https://networkdoctor.dev/docs/simulation/#running-it-in-a-container)
+or use one of the prebuilt Linux packages for a native install.
 
 **On macOS and Windows**, the binary is not in the download, and this is the one
 thing about the simulator people most often misunderstand:
