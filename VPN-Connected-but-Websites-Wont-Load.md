@@ -2,6 +2,8 @@
 
 Your VPN says **Connected**, but a website times out, a work application refuses to open, or a server stops responding. That does not necessarily mean the VPN connection is broken.
 
+**Asked to retry without the VPN?** If you need it for privacy or work, keep it connected. If you’re authorized to test the affected destination, start with the VPN still on.
+
 A VPN can successfully establish its tunnel while DNS, routing, firewall policy, proxy settings, or the connection to a particular service still fails. The fastest way forward is to identify **which part of the connection works and where the evidence stops**.
 
 These checks do not change your VPN settings, but they send network requests. On a managed network, follow your organization’s testing rules and use only a destination you’re authorized to test.
