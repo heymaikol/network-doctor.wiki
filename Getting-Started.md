@@ -76,8 +76,8 @@ The exact per-OS command each key runs is in the README's
 [Drill-down tools](https://github.com/heymaikol/network-doctor/blob/main/README.md#drill-down-tools)
 table. Three things about them are worth internalising:
 
-- Output is **bounded and sanitised**, so a hostile server cannot inject terminal
-  escapes into your terminal through a banner.
+- Tool output is size-limited, and terminal control sequences are made inert.
+  This does not remove private network details.
 - The two *active* probes, the `nmap` port scan and the LAN map, are gated
   behind an explicit confirmation before they send anything.
 - Nothing escalates privilege, and commands are built as argument slices, never
@@ -136,9 +136,10 @@ netdoc --skip internet_tcp,quic_udp_443 example.com
 ```
 
 `--check` limits the run to those probe IDs *plus everything they depend on*.
-`--skip` removes probes and anything that then has no prerequisite. Useful when a
-probe is slow on your network, or when a strict egress policy means you do not
-want a particular endpoint contacted at all.
+`--skip` removes probes and anything that then has no prerequisite. These flags
+help you focus on particular checks, but they do not restrict which addresses
+or services a remaining check may contact. On a restricted network, see the
+[restricted-network instructions](#2-run-it) above.
 
 The probe IDs are stable. An unknown one is rejected before any diagnostics start,
 and the error message lists every valid ID, which is the fastest way to see the
