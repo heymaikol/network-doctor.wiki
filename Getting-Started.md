@@ -17,23 +17,24 @@ netdoc --version
 You should see a version line like `netdoc 2.5.0` (your version may differ).
 That tells you the command starts, not that any network check passed.
 
-**Command not found?**
+**“Command not found” or “not recognized”?**
 
-- **Windows ZIP:** Open PowerShell in the extracted folder containing `netdoc.exe`
-  and run `.\netdoc.exe --version`.
-- **Standalone macOS or Linux download:** Open Terminal in the download folder.
-  Run the file with `./` before its name, following the
-  [standalone instructions](https://networkdoctor.dev/docs/installation/#prebuilt-binaries-go-install-and-building-from-a-clone).
-  Use that same `./` path in place of `netdoc` in the examples below.
-- **Package manager or installer:** Open a new terminal and retry `netdoc --version`.
-  If it still fails, [check your installation](https://networkdoctor.dev/docs/installation/#check-your-installation).
+- **Windows ZIP:** In Explorer, open the extracted folder containing
+  `netdoc.exe`. Type `powershell` in the address bar and press Enter. Run
+  `.\netdoc.exe --version`.
+- **Package manager:** Open a new terminal and run `netdoc --version`.
+  Still stuck? [Check your installation](https://networkdoctor.dev/docs/installation/#check-your-installation).
+- **Standalone Mac/Linux:** Go to the download folder, then run
+  `./FILENAME --version` using the full filename. Use that same path below.
+  See [standalone instructions](https://networkdoctor.dev/docs/installation/#prebuilt-binaries-go-install-and-building-from-a-clone).
 
 ## 2. Run it
 
 Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
 For Windows ZIP, open PowerShell in the extracted folder.
 
-> **On a restricted network? Start here.** The other examples can contact online services.
+> **Work, school, or unsure?** Use these if local checks are allowed.
+> Other examples may go online.
 >
 > - **Installed command:** `netdoc --no-reference-egress --public-dns=`
 > - **Windows ZIP:** `.\netdoc.exe --no-reference-egress --public-dns=`
@@ -71,7 +72,8 @@ Choose one check.
 | **⊘ SKIP** | The check didn’t run; it has no result. |
 | **– N/A** | This check doesn’t apply. |
 
-[Understand the result](Understanding-Your-Diagnosis), or press `?` in the app for keyboard help.
+[Understand the result](Understanding-Your-Diagnosis), or press `?` for keyboard help.
+If the text is hard to read, press `T` and choose **contrast**. Press `D` to read the selected check's full evidence.
 
 ## 4. Get proof, not just a verdict
 
