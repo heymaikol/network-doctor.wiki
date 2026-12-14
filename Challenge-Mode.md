@@ -56,8 +56,9 @@ The briefing names a host like `invoices-8f42c1.test`. It is a genuine part of
 the simulated network: the node's resolver answers it, whatever serves it presents
 a certificate for it, and it is the target the graded `netdoc` run is handed.
 
-`.test` is reserved by [RFC 6761](https://www.rfc-editor.org/rfc/rfc6761), so
-nothing about it can reach public DNS or the internet.
+`.test` is reserved for testing by [RFC 6761](https://www.rfc-editor.org/rfc/rfc6761).
+The challenge answers its target name inside the simulated network. The suffix
+alone does not stop a device from sending a DNS query.
 
 In the shell it is also in the environment, as `$NETDOC_CHALLENGE_TARGET` and
 `$NETDOC_CHALLENGE_HOST`.
