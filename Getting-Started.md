@@ -16,8 +16,17 @@ netdoc --version
 
 You should see a version line like `netdoc 2.5.0` (your version may differ).
 That tells you the command starts, not that any network check passed.
-If the shell cannot find or recognize the command, go back to your
-installation instructions before trying the diagnosis.
+
+**Command not found?**
+
+- **Windows ZIP:** Open PowerShell in the extracted folder containing `netdoc.exe`
+  and run `.\netdoc.exe --version`.
+- **Standalone macOS or Linux download:** Open Terminal in the download folder.
+  Run the file with `./` before its name, following the
+  [standalone instructions](https://networkdoctor.dev/docs/installation/#prebuilt-binaries-go-install-and-building-from-a-clone).
+  Use that same `./` path in place of `netdoc` in the examples below.
+- **Package manager or installer:** Open a new terminal and retry `netdoc --version`.
+  If it still fails, [check your installation](https://networkdoctor.dev/docs/installation/#check-your-installation).
 
 ## 2. Run it
 
