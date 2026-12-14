@@ -1,32 +1,27 @@
 # DNS Server Not Responding? Find Out What Actually Failed
 
-Your computer says **DNS server not responding**, or a browser reports that it
-cannot find a website. You might see a DNS timeout, a server failure, or a
-message about a name that could not be resolved.
-
-**The message does not prove that a DNS server is down.** Your device might not
-have internet access, its configured resolver might be unreachable, a VPN may
-be supplying the wrong settings, or the website name may not exist. Sometimes
-DNS works and the connection fails later, at TCP, TLS, or HTTP.
-
-Start with read-only checks. This guide applies to Windows, macOS, and Linux.
+If your browser can't find a website or your device says the DNS server isn't
+responding, try these checks before installing anything or changing your network
+settings. The error alone doesn't tell you what failed.
 
 ## 1. Check the scope before changing DNS settings
 
-Make three comparisons:
+1. **Check the spelling and try another site.** Open a familiar public website
+   you know usually works. If it opens but the first site still fails, start
+   with the address or site that fails.
+2. **Try the same sites on a second device, if you have one.** Use the same
+   Wi-Fi, without relying on mobile data for the test. Only open sites you're
+   allowed to access on that device. If both devices struggle with several
+   sites, the problem may be shared, but that doesn't tell you where it started.
+3. **Notice if it happens in only one browser or while using a VPN.** If you're
+   allowed to use another browser, compare there. Keep required VPN and DNS
+   settings in place.
 
-1. **One website or all websites?** Try a second hostname. A typo, missing DNS
-   record, or one service failure can look like a broader outage.
-2. **One device or every device?** Compare another device on the same network.
-   If several devices fail, look at the shared router, resolver, and upstream
-   connection. That pattern is evidence, not proof, of an ISP problem.
-3. **Only with a VPN or only in one browser?** A VPN can deliberately provide
-   private DNS and search domains. A browser may use its own encrypted-DNS
-   setting, which can behave differently from the operating system resolver.
+If the network requires sign-in, use the sign-in page you know belongs to that
+network. A sign-in page can affect what the connection test tells you.
 
-On a guest, hotel, or campus network, complete any legitimate captive-portal
-sign-in first. DNS errors during interception do not necessarily identify the
-underlying fault.
+[Choose a next step based on what works and what doesn't](#5-choose-a-safe-next-step-from-the-evidence).
+Keep private site names and addresses out of public posts.
 
 ## 2. Ask the configured resolver what happened
 
