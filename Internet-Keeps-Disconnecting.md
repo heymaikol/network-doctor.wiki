@@ -168,9 +168,12 @@ security controls just to make a test pass.
 ## 6. Keep evidence that another person can review
 
 Write down the timestamp, destination, error message, and which Watch Mode
-checks changed. Save an incident snapshot from the TUI if you caught one.
-If you need a privacy-conscious support report, stop Watch Mode and run a
-separate one-time diagnosis:
+checks changed. If you caught an incident, you can save it locally from the TUI.
+In the incident view, `w` saves an unredacted incident snapshot. Keep that
+file local: it is not the partially redacted support report.
+
+If you need a support report to share, stop Watch Mode and run a separate
+one-time diagnosis:
 
 ```sh
 netdoc --support support.ndoc example.com
@@ -192,3 +195,5 @@ every device at once.
 For installation and your first diagnosis, start with
 [Getting Started](Getting-Started). For each verdict's meaning, use
 [Understanding Your Diagnosis](Understanding-Your-Diagnosis).
+
+Still dealing with drops on your own home network? [See what a paid written diagnosis includes](https://networkdoctor.dev/personal-network-diagnosis/).
