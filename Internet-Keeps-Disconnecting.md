@@ -70,6 +70,8 @@ Watch Mode repeats the diagnosis and tracks changing outcomes:
 netdoc --watch example.com
 ```
 
+To stop Watch Mode, press `q` on the interactive results screen.
+
 Leave it running for a bounded period while you use the affected app or site.
 Note when the symptom occurs and compare it with Watch Mode's failures,
 recoveries, and individual check results. The default pause between completed
