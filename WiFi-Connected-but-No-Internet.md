@@ -137,7 +137,7 @@ Write down when it dropped, what stopped working, and whether another device los
 
 Only run checks the network allows. On restricted networks, add `--no-reference-egress --public-dns=` before the target. The target and your configured resolver can still be contacted.
 
-To watch a site you are allowed to test, replace `example.com` with its hostname. Press Ctrl+C when you have enough evidence. Each check can generate traffic, and a short drop can happen between checks.
+To watch a site you are allowed to test, replace `example.com` with its hostname. When you have enough evidence, press `q` on the interactive results screen to stop Watch Mode. Each check can generate traffic, and a short drop can happen between checks.
 
 ```sh
 netdoc --watch example.com
