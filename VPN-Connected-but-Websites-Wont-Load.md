@@ -118,3 +118,5 @@ When describing the issue, include:
 Start with the exact service that fails, test the layers independently, and follow the evidence. [Install Network Doctor](https://networkdoctor.dev/docs/installation/) if you want those checks in one terminal interface, with explanations and suggested next steps.
 
 For details on how its diagnoses are constructed, see [How Network Doctor Works](https://networkdoctor.dev/wiki/How-Network-Doctor-Works/) and [Troubleshooting and FAQ](https://networkdoctor.dev/wiki/Troubleshooting-and-FAQ/).
+
+For a VPN managed by work, school, or another organization, contact its IT team. Still stuck with a personal VPN on your own home network? [See what a written assessment covers](https://networkdoctor.dev/personal-network-diagnosis/). Check eligibility for free; the assessment is $25 USD once if you proceed (first five cases). No remote access. Don’t send reports, logs, screenshots, passwords, or identifying network details.
