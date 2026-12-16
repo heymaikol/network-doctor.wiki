@@ -29,9 +29,9 @@ wiki page. That is the whole reason the boundary is drawn where it is.
 |---|---|---|
 | Exact `netdoc` flags, defaults, target grammar | `netdoc --help`, `packaging/netdoc.1` | Generated from the flag set; the man page ships with the package |
 | Exact `netdoc-sim` commands, flags, exit codes | `netdoc-sim help`, `packaging/netdoc-sim.1`, `packaging/completions/*` | **Tested for exact agreement with the real command** |
-| Install commands per platform | `README.md` | Changes with releases and packaging |
-| Probe table, JSON schema, verdict and exit-code tables | `README.md` | Changes with the probe implementations |
-| The validation gate | `README.md#tests` | Pins exact tool versions; CI and the `gate` skill both point at it |
+| Install commands per platform | [Installation details](https://networkdoctor.dev/docs/installation/) | Changes with releases and packaging |
+| Probe behavior, JSON output, verdicts, and exit codes | [Technical reference](https://networkdoctor.dev/docs/reference/) | Changes with the probe implementations |
+| The validation gate | [The complete gate](https://networkdoctor.dev/docs/validation/#the-complete-gate) | Lists the checks and required tool versions |
 | Package layering rules, PR expectations | `CONTRIBUTING.md` | Ships in tagged releases and offline source trees |
 | Simulator setup, scenario schema, fault semantics, evidence fields, campaigns, hunts, triage, the challenge contract | `docs/simulation.md` | Every part of it changes with the code beside it |
 | Scenario inventory | `netdoc-sim scenarios` | A hand-written list is a list that goes stale |
@@ -77,10 +77,11 @@ wiki.** So the wiki names id *versions* and
 be a partial spoiler as well as a drift risk.
 
 **No install command block.** Taps, buckets, repository URLs, and package names
-change with releases; the README is what release automation and the maintainer
-keep current.
+change with releases. See [Installation details](https://networkdoctor.dev/docs/installation/) for
+the maintained commands.
 
-**No exit-code table.** Both binaries print theirs, and the README has them.
+**No exit-code table.** See [`netdoc` exit codes](https://networkdoctor.dev/docs/reference/#exit-codes)
+and the [`netdoc-sim` manual](https://github.com/heymaikol/network-doctor/blob/main/packaging/netdoc-sim.1).
 
 ## Why nothing was moved out of the repository
 
