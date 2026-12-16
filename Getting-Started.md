@@ -44,7 +44,8 @@ For Windows ZIP, open PowerShell in the extracted folder.
 > With no target, these checks do not test internet reachability.
 > [See what the flags change](https://networkdoctor.dev/docs/reference/#usage-details).
 
-Choose one check.
+**Choose one check.** If only one site has trouble, choose **One site**.
+If several sites have trouble or you’re not sure, start with **This computer**.
 
 **This computer**
 
@@ -167,7 +168,7 @@ A failed check does not tell you what caused it. If the command exits with
 ## First-run details
 
 - **Verify a download:** Releases carry signed build attestations. See [Verify your download](https://github.com/heymaikol/network-doctor/blob/main/README.md#verify-your-download) for `gh attestation verify`.
-- **Linux packages:** They also install the matching `netdoc-sim` command for simulation. Mac and Windows downloads ship `netdoc` alone. See [Simulator Overview](Simulator-Overview).
+- **Installing the simulator:** The project’s prebuilt Linux packages (`.deb`, `.rpm`, and `.apk`) and the two community AUR packages include both `netdoc` and `netdoc-sim`. Homebrew installs only `netdoc`, even on Linux. On Mac or Windows, use a Linux container for Challenge Mode. See [Simulator Overview](Simulator-Overview).
 - **What a check can show:** With default settings and no target, Network Doctor checks local interfaces, direct internet reachability, proxy, DNS, encrypted DNS and Wi-Fi. A named target adds checks relevant to that destination, such as DNS, TCP, TLS, HTTP and path MTU. A target can be a hostname, a hostname with a port, an IP address, or a URL. The port or URL scheme can change which checks run. For example, `netdoc host:22` uses SSH banner checks rather than TLS.
 - **Status and controls:** WARN does not count as failure or change the exit code. Some checks don’t apply, such as DNS against an IP literal. Machine-readable output also includes a verdict. Use `netdoc --keys vim` for `gg`/`G`, `ctrl+b`/`ctrl+f` and `ctrl+u`/`ctrl+d`.
 - **Look up a command:** See the [command and flag reference](https://networkdoctor.dev/docs/reference/#usage-details) or run `netdoc --help`.
