@@ -15,7 +15,7 @@ Start with the symptom you’re seeing:
 ### Wi-Fi is connected, but the device says there is no internet
 
 Joining a Wi-Fi network does not establish that DNS, internet egress, and the
-destination service all work. First compare another device and another site;
+destination service all work. First [compare another device and another site](WiFi-Connected-but-No-Internet#1-check-whether-the-problem-is-one-device-or-the-whole-network);
 then use Network Doctor to identify the failed layer.
 
 ### The computer says DNS server not responding
