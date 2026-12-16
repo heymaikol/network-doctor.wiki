@@ -201,8 +201,7 @@ traffic, so follow the network's acceptable-use rules.
 For recurring failures and Watch Mode's sampling limits, see
 [Internet Keeps Disconnecting?](Internet-Keeps-Disconnecting).
 
-If you need another person to review the result, generate a local support
-report:
+If a trusted technician asks for a support report, you can generate one locally:
 
 ```sh
 netdoc --support support.ndoc example.com
@@ -210,6 +209,7 @@ netdoc --support support.ndoc example.com
 
 Network Doctor does not upload it. Review the report before sharing, since
 hostnames and addresses may describe private parts of your network.
+Personal Network Diagnosis does not accept reports through its form or by email.
 
 ## Bottom line
 
