@@ -84,8 +84,8 @@ once, with `tab` switching between them. The hotkeys map to whatever each OS
 ships: `ping`, `dig`/`nslookup`, `curl`, `traceroute`/`tracert`, `mtr`/`pathping`,
 `ss`/`netstat`, `ip route`/`route print`, and `nmap`.
 
-The exact per-OS command each key runs is in the README's
-[Drill-down tools](https://github.com/heymaikol/network-doctor/blob/main/README.md#drill-down-tools)
+The exact per-OS command each key runs is in the Reference’s
+[Drill-down tools](https://networkdoctor.dev/docs/reference/#drill-down-tools)
 table. Three things about them are worth internalising:
 
 - Tool output is size-limited, and terminal control sequences are made inert.
@@ -134,7 +134,7 @@ netdoc --json --watch host | jq -c 'select(.ok | not) | {ts, failed_stage, summa
 ```
 
 The full JSON schema, including every optional per-check field, is in the
-README's [JSON output](https://github.com/heymaikol/network-doctor/blob/main/README.md#json-output)
+Reference’s [JSON output](https://networkdoctor.dev/docs/reference/#json-output)
 section.
 
 > **For public issues**, don’t attach raw diagnostic output or a full report.
