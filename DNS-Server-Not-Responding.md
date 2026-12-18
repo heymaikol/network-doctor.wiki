@@ -10,7 +10,8 @@ settings. The error alone doesn't tell you what failed.
    you know usually works. If it opens but the first site still fails, start
    with the address or site that fails.
 2. **Try the same sites on a second device, if you have one.** Use the same
-   Wi-Fi, without relying on mobile data for the test. Only open sites you're
+   Wi-Fi, without relying on mobile data for the test. See [how to test Wi-Fi
+   without using mobile data](WiFi-Connected-but-No-Internet#1-check-whether-the-problem-is-one-device-or-the-whole-network). Only open sites you're
    allowed to access on that device. If both devices struggle with several
    sites, the problem may be shared, but that doesn't tell you where it started.
 3. **Notice if it happens in only one browser or while using a VPN.** If you're
