@@ -32,6 +32,7 @@ That tells you the command starts, not that any network check passed.
 
 Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
 For Windows ZIP, open PowerShell in the extracted folder.
+**Standalone Mac/Linux:** use `./` plus your filename instead of `netdoc`.
 
 > **Work, school, or unsure?** Use these if local checks are allowed.
 > Other examples may go online.
