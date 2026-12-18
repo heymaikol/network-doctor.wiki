@@ -111,7 +111,9 @@ If you manage your home router and it's safe to take everyone offline briefly, *
 
 ### If only one device fails
 
-Compare its Wi-Fi, VPN, and proxy settings with a device that works. Don't disable required protections or change several settings at once. If you see a DNS error, start with the [DNS guide](DNS-Server-Not-Responding).
+If you can use another trusted Wi-Fi network, try the same public sites on the device that fails. Success there points you back to how the device connects at home. If it fails on both, check the device or app next. Neither comparison proves the cause. If you can’t compare, try a different public website on this device.
+
+If you have a working device on the same Wi-Fi, compare its Wi-Fi, VPN, and proxy settings with the failing device’s. Don't disable required protections or change several settings at once. If you see a DNS error, start with the [DNS guide](DNS-Server-Not-Responding).
 
 <details markdown="1">
 <summary>Optional: check how a site name is resolved</summary>
