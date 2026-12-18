@@ -11,6 +11,8 @@ You learn one fact and lose three.
 Network Doctor instead runs a **dependency graph with independent branches**.
 Only a genuine prerequisite blocks a probe. Everything else runs anyway.
 
+**Does WARN count as a failure?** No. The check worked, but it was impaired.
+
 ## The probe graph
 
 - **Interface first.** The TCP egress, QUIC, proxy, encrypted DNS, public DNS
