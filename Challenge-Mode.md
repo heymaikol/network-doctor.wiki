@@ -10,10 +10,6 @@ truth.
 
 Not ready to run anything? [See what happens in a session](#the-session).
 
-[Linux with netdoc-sim](#challenge-linux-start) · [macOS or Windows container](#challenge-container-start)
-
-<span id="challenge-linux-start"></span>
-
 **On Linux**, if your install includes `netdoc-sim`, list the beginner
 challenges without starting one:
 
@@ -28,8 +24,6 @@ If your system is supported, start a challenge:
 ```sh
 netdoc-sim challenge -starter fundamentals
 ```
-
-<span id="challenge-container-start"></span>
 
 **On macOS or Windows**, follow the
 [Challenge Mode container instructions](https://networkdoctor.dev/docs/simulation/#running-it-in-a-container).
