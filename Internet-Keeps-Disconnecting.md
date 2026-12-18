@@ -41,6 +41,12 @@ When the problem happens, compare the service that failed with another site.
 For example, a browser loading a search engine does not prove a work VPN,
 game server, or meeting service is reachable.
 
+**On a work, school, or other managed network?** Review
+[what Network Doctor contacts](How-Network-Doctor-Works)
+before running a diagnosis. A one-time run or repeated checks generate traffic
+and can contact external reference endpoints. Follow your network's
+acceptable-use policy and stop repeated checks when you have enough evidence.
+
 If you have installed [Network Doctor](https://networkdoctor.dev/docs/installation/),
 run a diagnosis of the hostname that actually fails:
 
@@ -103,12 +109,6 @@ available. A recovery is recorded only when a later pass actually supports it;
 Network Doctor does not assume a problem resolved just because you stopped
 watching. See the [Watch Mode reference](https://networkdoctor.dev/docs/reference/)
 for detailed behavior and exact flags.
-
-Repeated checks generate traffic and can contact external reference endpoints.
-Follow your network's acceptable-use policy and stop when you have enough
-evidence. For restricted networks, review
-[what Network Doctor contacts](How-Network-Doctor-Works)
-before starting a session.
 
 ## 4. Interpret the first change, not just the final verdict
 
