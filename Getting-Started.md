@@ -1,12 +1,24 @@
+
 # Getting Started
 
-Run your first check, see what didn’t work, and find a next step. Already know the tool? [Find a command or flag](https://networkdoctor.dev/docs/reference/#usage-details).
+New to Network Doctor? Start with step 1 below. To skip installation, [find a free guide for your symptom](Troubleshooting-and-FAQ). Already know the tool? [Find a command or flag](https://networkdoctor.dev/docs/reference/#usage-details).
+
+<nav class="guide-sequence" aria-label="First diagnosis steps">
+  <ol>
+    <li><a href="#1-install">Install</a></li>
+    <li><a href="#2-run-it">Run it</a></li>
+    <li><a href="#3-read-the-screen">Read the screen</a></li>
+  </ol>
+</nav>
 
 ## 1. Install
 
-[Choose your installation method](https://networkdoctor.dev/docs/installation/).
-The package is called `network-doctor`; the command is `netdoc`.
+<p class="guide-actions"><a href="https://networkdoctor.dev/docs/installation/">Choose Windows, macOS, or Linux</a></p>
+
+After installing, check that Network Doctor starts. The package is called `network-doctor`; the command is `netdoc`.
 Already installed? [Run your first diagnosis](#2-run-it).
+
+<p class="command-title">Package manager or Go install · Verify installation</p>
 
 ```sh
 netdoc --version
@@ -14,38 +26,52 @@ netdoc --version
 
 **Windows ZIP:** In PowerShell, run `.\netdoc.exe --version` from the extracted folder.
 
+**Standalone Mac or Linux:** In the download folder, run `./FILENAME --version`
+using the full filename. Use the same `./` path for your first diagnosis.
+
 You should see a version line like `netdoc 2.5.0` (your version may differ).
 That tells you the command starts, not that any network check passed.
 
-**“Command not found” or “not recognized”?**
+<p id="command-not-found"><strong>“Command not found” or “not recognized”?</strong></p>
 
 - **Windows ZIP:** In Explorer, open the extracted folder containing
   `netdoc.exe`. Type `powershell` in the address bar and press Enter. Run
   `.\netdoc.exe --version`.
 - **Package manager:** Open a new terminal and run `netdoc --version`.
   Still stuck? [Check your installation](https://networkdoctor.dev/docs/installation/#check-your-installation).
-- **Standalone Mac/Linux:** Go to the download folder, then run
-  `./FILENAME --version` using the full filename. Use that same path below.
-  See [standalone instructions](https://networkdoctor.dev/docs/installation/#prebuilt-binaries-go-install-and-building-from-a-clone).
+- **Standalone Mac or Linux:** If the executable still won’t start, see the
+  [standalone instructions](https://networkdoctor.dev/docs/installation/#prebuilt-binaries-go-install-and-building-from-a-clone).
 
 ## 2. Run it
 
 Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
 For Windows ZIP, open PowerShell in the extracted folder.
-**Standalone Mac/Linux:** use `./` plus your filename instead of `netdoc`.
+For a standalone Mac or Linux download, use the same `./filename` that printed your version in place of `netdoc` below.
+If the command won’t start, [check your installation](#command-not-found).
 
-> **Work, school, or unsure?** Use these if local checks are allowed.
-> Other examples may go online.
+> **First, check what your network allows.** On a work or school network,
+> follow its testing rules. If you’re unsure whether you can test, ask first.
+> If your network allows the built-in online checks, [skip to the online examples](#online-checks-if-allowed).
 >
-> - **Installed command:** `netdoc --no-reference-egress --public-dns=`
-> - **Windows ZIP:** `.\netdoc.exe --no-reference-egress --public-dns=`
+> If your rules allow these diagnostics but not the built-in online checks,
+> use the commands below. They can still contact your configured DNS server
+> and any target you name.
 >
 > These commands skip the built-in online checks and the public DNS comparison.
-> Your DNS server and any target you name may still receive requests.
 > With no target, these checks do not test internet reachability.
 > [See what the flags change](https://networkdoctor.dev/docs/reference/#usage-details).
 
-**Choose one check.** If only one site has trouble, choose **One site**.
+- **If netdoc worked by name during Install:**<br />
+  `netdoc --no-reference-egress --public-dns=`
+- **Windows download (ZIP):**<br />
+  `.\netdoc.exe --no-reference-egress --public-dns=`
+- **Standalone example** (Linux x64, only if this is your exact filename):<br />
+  `./netdoc_2.5.2_linux_amd64 --no-reference-egress --public-dns=`
+
+### Online checks, if allowed
+
+These examples can contact Network Doctor’s built-in test services and a
+public DNS resolver. If your network allows those checks, choose one. If only one site has trouble, choose **One site**.
 If several sites have trouble or you’re not sure, start with **This computer**.
 
 **This computer**
@@ -87,7 +113,7 @@ ships: `ping`, `dig`/`nslookup`, `curl`, `traceroute`/`tracert`, `mtr`/`pathping
 
 The exact per-OS command each key runs is in the Reference’s
 [Drill-down tools](https://networkdoctor.dev/docs/reference/#drill-down-tools)
-table. Three things about them are worth internalising:
+table. Three things about them are worth remembering:
 
 - Tool output is size-limited, and terminal control sequences are made inert.
   This does not remove private network details.

@@ -3,10 +3,27 @@
 You ran `netdoc`, you have rows and a summary. This page turns that into a next
 action.
 
-The **verdict** summarizes the evidence in one word. It helps you decide what
-to check next; it does not assign blame.
+<nav class="reference-tasks" aria-label="Diagnosis reading tasks">
+  <ul>
+    <li><a href="#worked-example-telling-the-two-important-cases-apart">Worked example</a></li>
+    <li><a href="#where-next">More help</a></li>
+  </ul>
+</nav>
 
 ## The six verdicts
+
+The **verdict** is a one-word result category. It tells you what to check next, not who is at fault.
+
+<nav class="reference-tasks" aria-label="Jump to a verdict">
+  <ul>
+    <li><a href="#ok-the-checks-that-ran-found-no-problem"><code>ok</code></a></li>
+    <li><a href="#degraded-it-works-but-something-is-impaired"><code>degraded</code></a></li>
+    <li><a href="#dns-the-name-did-not-resolve"><code>dns</code></a></li>
+    <li><a href="#network-the-run-could-not-establish-a-usable-path"><code>network</code></a></li>
+    <li><a href="#service-a-target-or-protocol-failed"><code>service</code></a></li>
+    <li><a href="#incomplete-the-chain-did-not-finish"><code>incomplete</code></a></li>
+  </ul>
+</nav>
 
 <table class="verdict-matrix" role="table" aria-label="The six verdicts">
   <thead role="rowgroup">

@@ -1,3 +1,4 @@
+
 # Challenge Mode
 
 Challenge Mode drops you into a deliberately broken network without telling you
@@ -6,11 +7,22 @@ to a diagnosis, and then Network Doctor takes a shot at the exact same problem.
 Both answers are graded against the simulator's independently observed ground
 truth.
 
-## Playing your first one
+<div class="challenge-brief" markdown="1">
 
 Not ready to run anything? [See what happens in a session](#the-session).
 
+1. **Brief**: Read the assigned host.
+2. **Investigate**: Inspect the simulated network.
+3. **Commit**: Choose your diagnosis.
+4. **Reveal**: Check both answers.
+
+</div>
+
+## Playing your first one
+
 [Linux with netdoc-sim](#linux-with-netdoc-sim) · [macOS or Windows container](#macos-or-windows-container)
+
+<span id="challenge-linux-start"></span>
 
 ### Linux with netdoc-sim
 
@@ -28,6 +40,8 @@ If your system is supported, start a challenge:
 ```sh
 netdoc-sim challenge -starter fundamentals
 ```
+
+<span id="challenge-container-start"></span>
 
 ### macOS or Windows container
 
@@ -118,7 +132,7 @@ Two design rules keep it a hint rather than an answer key:
 - **One entry per pack is a network with nothing wrong with it.**
 
 That second rule is why there is no DNS pack: the answer vocabulary has exactly
-one DNS entry on purpose, so a "DNS" pack would be the answer. DNS is practised
+one DNS entry on purpose, so a "DNS" pack would be the answer. DNS is practiced
 inside `fundamentals`, where it is one of four things it could be.
 
 `netdoc-sim starters <pack>` prints a pack's ids in order, so it can be worked
@@ -142,7 +156,7 @@ with the topology.
 
 They come in deliberately confusable pairs (the port that answers versus the
 port that says nothing, an expired certificate versus one for the wrong name) so
-`netdoc-sim authored` is the fastest way to practise a distinction you keep
+`netdoc-sim authored` is the fastest way to practice a distinction you keep
 getting wrong. Each line says *what telling it apart requires*, never what it is.
 
 ### The daily

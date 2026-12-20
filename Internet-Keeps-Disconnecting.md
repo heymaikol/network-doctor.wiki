@@ -2,16 +2,8 @@
 
 Your internet works for a while, then websites stop loading, a video call
 freezes, or a game disconnects. Minutes later everything seems normal again.
-The next speed test might pass, which makes the problem hard to explain.
 
-**An intermittent disconnect is a symptom, not a diagnosis.** Wi-Fi can remain
-connected while the internet route fails. DNS can stop answering while an
-existing connection continues to work. One service can fail while other sites
-remain reachable. The goal is to find **which layer failed at the same time**
-as the interruption.
-
-This guide covers Windows, macOS, and Linux. Start with observations, not
-router resets or changes to DNS and firewall settings.
+[Check what disconnects](#1-work-out-what-actually-disconnects) or, if you know the pattern, [pick a safe next step](#5-pick-a-safe-next-step-for-the-pattern-you-observed).
 
 ## 1. Work out what actually disconnects
 
@@ -25,6 +17,8 @@ During the next interruption, note these four things if you can:
 3. **One device or several:** Did a phone or another computer on the same
    network fail at the same time? Shared failures suggest looking at the
    router, upstream connection, or shared resolver first.
+   A phone can switch to mobile data and hide a Wi-Fi outage. Use this
+   [same-Wi-Fi comparison](https://github.com/heymaikol/network-doctor/wiki/WiFi-Connected-but-No-Internet#1-check-whether-the-problem-is-one-device-or-the-whole-network) if you have another device.
 4. **VPN or location:** Does it happen only on a VPN, on one Wi-Fi network, or
    after moving between access points? Those patterns narrow the investigation.
 
@@ -34,6 +28,17 @@ not tell you which device is responsible.
 
 If the computer stays on Wi-Fi but never gets usable internet access, begin
 with [Wi-Fi Connected but No Internet?](WiFi-Connected-but-No-Internet).
+
+The next speed test might pass, which makes the problem hard to explain.
+
+**An intermittent disconnect is a symptom, not a diagnosis.** Wi-Fi can remain
+connected while the internet route fails. DNS can stop answering while an
+existing connection continues to work. One service can fail while other sites
+remain reachable. The goal is to find **which layer failed at the same time**
+as the interruption.
+
+This guide covers Windows, macOS, and Linux. Start with observations, not
+router resets or changes to DNS and firewall settings.
 
 ## 2. Check the affected destination, not only a working site
 

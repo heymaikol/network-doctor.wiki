@@ -1,12 +1,14 @@
 # Ping Works but Websites Won't Load?
 
-A server answers `ping`, but its website times out, refuses the connection, or never finishes loading. Does that mean the internet is working and the browser is broken?
+A server answers `ping`, but its website times out, refuses the connection, or never finishes loading. Is the browser broken?
 
-Not necessarily. **Ping tests ICMP, while loading a website involves DNS, a connection to the service, TLS for HTTPS, and an HTTP exchange.** Each can behave differently. A successful ping does not prove any of those later steps work. A failed ping does not prove a website is unreachable, either.
-
-The useful question is not whether ping passes. It is **which part of the actual website connection fails**.
+Not necessarily. **A ping reply doesn’t tell you whether the website can load.**
 
 ## 1. Start with the exact failing website
+
+If the affected site works again before you can test, [check what stops working during the next drop](https://github.com/heymaikol/network-doctor/wiki/Internet-Keeps-Disconnecting#1-work-out-what-actually-disconnects). A passing check after recovery does not explain the earlier failure.
+
+Ping tests ICMP, while loading a website involves DNS, a connection to the service, TLS for HTTPS, and an HTTP exchange. These steps can behave differently. A successful ping does not prove any of those later steps work. A failed ping does not prove a website is unreachable, either. The useful question is not whether ping passes. It is **which part of the actual website connection fails**.
 
 Before changing DNS servers, turning off a firewall, or resetting your browser, write down:
 

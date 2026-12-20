@@ -2,13 +2,15 @@
 
 Start with the symptom you’re seeing:
 
-- [Wi-Fi is connected but there’s no internet](WiFi-Connected-but-No-Internet)
-- [DNS server is not responding](DNS-Server-Not-Responding)
-- [The connection keeps dropping](Internet-Keeps-Disconnecting)
-- [The VPN is connected but websites won’t load](VPN-Connected-but-Websites-Wont-Load)
-- [Ping works but websites won’t load](Ping-Works-but-Websites-Wont-Load)
-
----
+<nav class="reference-tasks" aria-label="Troubleshooting by symptom">
+  <ul>
+    <li><a href="https://networkdoctor.dev/wiki/WiFi-Connected-but-No-Internet/">Wi-Fi is connected but there’s no internet</a></li>
+    <li><a href="https://networkdoctor.dev/wiki/DNS-Server-Not-Responding/">DNS server is not responding</a></li>
+    <li><a href="https://networkdoctor.dev/wiki/Internet-Keeps-Disconnecting/">The connection keeps dropping</a></li>
+    <li><a href="https://networkdoctor.dev/wiki/VPN-Connected-but-Websites-Wont-Load/">The VPN is connected but websites won’t load</a></li>
+    <li><a href="https://networkdoctor.dev/wiki/Ping-Works-but-Websites-Wont-Load/">Ping works but websites won’t load</a></li>
+  </ul>
+</nav>
 
 ## `netdoc`
 
@@ -22,15 +24,15 @@ then use Network Doctor to identify the failed layer.
 
 This does not necessarily mean the DNS server itself is down. A timeout may
 come from routing or filtering, while a completed lookup can still be followed
-by a TCP, TLS, or HTTP failure. Compare the configured resolver and the broader
-connection before changing DNS settings.
+by a TCP, TLS, or HTTP failure. Before changing DNS settings,
+[check whether it’s one site, one device, or your network](https://github.com/heymaikol/network-doctor/wiki/DNS-Server-Not-Responding#1-check-the-scope-before-changing-dns-settings).
 
 ### The internet keeps disconnecting and recovering
 
 First determine whether the device loses its Wi-Fi or Ethernet connection,
 whether every destination fails, and whether another device is affected at
 the same time. A passing speed test between outages does not identify the
-failure. Watch Mode can sample the connection over time, but it does not
+failure. [See what to check while the connection is down](https://github.com/heymaikol/network-doctor/wiki/Internet-Keeps-Disconnecting#1-work-out-what-actually-disconnects). Watch Mode can sample the connection over time, but it does not
 prove uninterrupted service between its measurements.
 
 ### A row says WARN. Is that a failure?

@@ -155,6 +155,8 @@ when asking for support.
 
 ## 5. Choose a safe next step from the evidence
 
+If DNS returns an address but the page still won’t load, [skip to the website connection checks](#dns-resolves-but-the-browser-still-cannot-load-the-page).
+
 ### Only one device fails
 
 Check the active network connection, local DNS filtering software, VPN state,
@@ -178,9 +180,13 @@ See [VPN Connected but Websites Won't Load?](VPN-Connected-but-Websites-Wont-Loa
 
 ### DNS resolves but the browser still cannot load the page
 
-Investigate the next failed layer rather than changing DNS: TCP port, TLS,
-HTTP response, browser proxy, redirects, or other resource hosts. See
-[Ping Works but Websites Won't Load?](Ping-Works-but-Websites-Wont-Load) and
+First, try the same URL in another browser, if you’re allowed to use one.
+If it fails in both, or you can’t try another browser,
+[check the connection to that website](Ping-Works-but-Websites-Wont-Load)
+before changing DNS settings. You don’t need to run ping first.
+
+Those checks look beyond DNS: TCP port, TLS, HTTP response, browser proxy,
+redirects, or other resource hosts. If the problem affects several sites, see
 [Wi-Fi Connected but No Internet?](WiFi-Connected-but-No-Internet).
 
 Flushing DNS caches can help with a *stale cached answer* after the underlying
