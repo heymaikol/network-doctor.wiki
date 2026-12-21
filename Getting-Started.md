@@ -44,35 +44,34 @@ That tells you the command starts, not that any network check passed.
 
 ## 2. Run it
 
-Open Terminal on macOS, a terminal app on Linux, or PowerShell on Windows.
-For Windows ZIP, open PowerShell in the extracted folder.
-For a standalone Mac or Linux download, use the same `./filename` that printed your version in place of `netdoc` below.
-If the command won’t start, [check your installation](#command-not-found).
+> **Work or school network?** Follow its testing rules. If you’re unsure what’s allowed, ask before running a check.
 
-> **First, check what your network allows.** On a work or school network,
-> follow its testing rules. If you’re unsure whether you can test, ask first.
-> If your network allows the built-in online checks, [skip to the online examples](#online-checks-if-allowed).
->
-> If your rules allow these diagnostics but not the built-in online checks,
-> use the commands below. They can still contact your configured DNS server
-> and any target you name.
->
-> These commands skip the built-in online checks and the public DNS comparison.
-> With no target, these checks do not test internet reachability.
-> [See what the flags change](https://networkdoctor.dev/docs/reference/#usage-details).
+On macOS, open Terminal. On Linux, open a terminal app. On Windows, open
+PowerShell (in the extracted folder for a Windows ZIP). For a standalone Mac or Linux
+download, use the same `./filename` that printed your version in place of `netdoc`.
+[Command won’t start?](#command-not-found)
+
+- **Online checks allowed?** [Go to the online examples](#online-checks-if-allowed).
+- **Only restricted diagnostics allowed?** Use a command below. These skip the
+  built-in online checks and public DNS comparison. They can still contact
+  your configured DNS server and any target you name. With no target, they
+  do not test internet reachability.
+  [See what the flags change](https://networkdoctor.dev/docs/reference/#usage-details).
+
+**Restricted commands**
 
 - **If netdoc worked by name during Install:**<br />
   `netdoc --no-reference-egress --public-dns=`
-- **Windows download (ZIP):**<br />
+- Windows ZIP:<br />
   `.\netdoc.exe --no-reference-egress --public-dns=`
-- **Standalone example** (Linux x64, only if this is your exact filename):<br />
+- Standalone Linux x64, only with this exact filename:<br />
   `./netdoc_2.5.2_linux_amd64 --no-reference-egress --public-dns=`
 
 ### Online checks, if allowed
 
-These examples can contact Network Doctor’s built-in test services and a
-public DNS resolver. If your network allows those checks, choose one. If only one site has trouble, choose **One site**.
-If several sites have trouble or you’re not sure, start with **This computer**.
+These can contact built-in test services and a public DNS resolver.
+Run these commands only if your network allows those checks.
+If only one site has trouble, use **One site**. If several sites have trouble or you’re not sure how many are affected, use **This computer**.
 
 **This computer**
 
