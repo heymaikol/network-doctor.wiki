@@ -1,14 +1,23 @@
 # Wi-Fi Connected but No Internet? Find Where the Connection Fails
 
-Try the checks below before installing anything or changing settings. Your device can join Wi-Fi even when it can't reach the internet.
+Wi-Fi can be connected even when the internet isn’t working. Start here before installing anything or changing network settings.
 
 ## 1. Check whether the problem is one device or the whole network
 
-- **Open a different website on the same device.** Type a familiar public site's address into your browser. If it opens and the first site still doesn't, focus on the site that fails.
-- **Try the same sites on a second device.** Open Wi-Fi settings and make sure both devices show the same network name. If you're using a phone for this test, keep Wi-Fi on and temporarily turn mobile data off. On iPhone, go to **Settings > Cellular > Cellular Data**. On Android, search Settings for **Mobile data** and turn it off. After the test, turn mobile data back on if it was on before. If you need mobile data right now, leave it on and use another device if you can.
-- **On hotel, airport, or guest Wi-Fi?** Check for the network's legitimate sign-in page before troubleshooting further.
+1. **Open a different, familiar website on this device.** If it opens, focus on the site that still won’t load.
+2. **Try both sites on another device on the same Wi-Fi.** Check that the network name matches on both devices.
 
-Go straight to [what to do if several devices fail](#if-every-device-on-the-wi-fi-fails), [if only one device fails](#if-only-one-device-fails), or [if only some sites fail](#if-some-sites-work-and-others-do-not). No second device? The website comparison still helps, but it won't tell you how many devices are affected.
+   If you use a phone and need mobile data now, leave it on and use another device if you can. Otherwise, keep Wi-Fi on and temporarily turn mobile data off: **Settings > Cellular > Cellular Data** on iPhone, or search Settings for **Mobile data** on Android. Turn mobile data back on after the test if it was on before.
+
+**On guest Wi-Fi?** Check for the network’s legitimate sign-in page first, for example at a hotel or airport.
+
+**What happened?**
+
+- [Several devices fail](#if-every-device-on-the-wi-fi-fails)
+- [Only one device fails](#if-only-one-device-fails)
+- [Only some sites fail](#if-some-sites-work-and-others-do-not)
+
+No second device? Trying another site still helps, but it can’t tell you how many devices are affected.
 
 ## 2. Run a general connection diagnosis
 
