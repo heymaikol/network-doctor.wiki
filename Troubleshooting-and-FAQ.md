@@ -4,7 +4,7 @@ Start with the symptom you’re seeing:
 
 <nav class="reference-tasks" aria-label="Troubleshooting by symptom">
   <ul>
-    <li><a href="https://networkdoctor.dev/wiki/WiFi-Connected-but-No-Internet/">Wi-Fi is connected but there’s no internet</a></li>
+    <li><a href="https://networkdoctor.dev/wiki/WiFi-Connected-but-No-Internet/">Wi-Fi connected, but websites won’t load</a><span>First, open a different familiar website on the same device.</span></li>
     <li><a href="https://networkdoctor.dev/wiki/DNS-Server-Not-Responding/">DNS server is not responding</a></li>
     <li><a href="https://networkdoctor.dev/wiki/Internet-Keeps-Disconnecting/">The connection keeps dropping</a></li>
     <li><a href="https://networkdoctor.dev/wiki/VPN-Connected-but-Websites-Wont-Load/">The VPN is connected but websites won’t load</a></li>
