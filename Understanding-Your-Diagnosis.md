@@ -1,7 +1,6 @@
 # Understanding Your Diagnosis
 
-You ran `netdoc`, you have rows and a summary. This page turns that into a next
-action.
+**Read the run summary.** Then [find your verdict](#the-six-verdicts) for the next step.
 
 <nav class="reference-tasks" aria-label="Diagnosis reading tasks">
   <ul>
