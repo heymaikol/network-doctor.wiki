@@ -118,13 +118,14 @@ encrypted-DNS row still reaches its own. See
 
 ### Everything below the first row is nonsense
 
-Check whether you are behind a **captive portal**. This is tested ahead of
-everything else for exactly this reason: behind a portal, every layer below is
-answering *for the portal*, so nothing further down the stack means what it says.
-Sign in and rerun.
+A reference check saw what looked like a sign-in page. That does not prove
+who sent it, and other results may be misleading. Network Doctor may show
+a URL, but it neither opens it nor verifies that it is safe.
 
-The row includes the sign-in URL when the intercepting response supplied a valid
-one. The app displays it but never opens it.
+**Before signing in:** If unsure about sign-in, ask the network operator before
+entering anything. If sign-in is confirmed as required, use your device’s
+network sign-in prompt on a network you recognize and trust. Rerun only if
+checks are allowed and any required sign-in is complete.
 
 ### The Path MTU row warned. What do I actually do?
 
