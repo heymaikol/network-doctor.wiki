@@ -52,15 +52,23 @@ can take different resolution paths.
 
 ## 3. Use Network Doctor to separate DNS from internet access
 
-[Network Doctor](https://networkdoctor.dev/docs/installation/) is a free,
-open-source terminal diagnostic tool for Linux, macOS, and Windows. Ordinary
-checks do not need administrator or root privileges.
+On a work, school, or restricted network, check its rules first. Use only
+hostnames you’re authorized to test, including private or work names. Unsure?
+[Use the no-install checks in Step 1](#1-check-the-scope-before-changing-dns-settings).
 
-Run it against a hostname you cannot reach:
+Checks can contact the destination, your configured DNS server, a public DNS
+resolver, and built-in test services.
+[See what Network Doctor contacts](How-Network-Doctor-Works#what-it-contacts-and-what-it-does-not).
+
+If those checks are allowed:
 
 ```sh
 netdoc example.com
 ```
+
+[Network Doctor](https://networkdoctor.dev/docs/installation/) is a free,
+open-source terminal diagnostic tool for Linux, macOS, and Windows. Ordinary
+checks do not need administrator or root privileges.
 
 Replace the example hostname with the failing destination. Network Doctor
 examines interface state and independent connectivity evidence, including
@@ -84,17 +92,15 @@ public DNS, and VPN or corporate names may intentionally have different
 answers. Network Doctor reports resolver disagreement as a warning, not an
 automatic failure.
 
-If policy or privacy rules prohibit the public second-opinion DNS query, omit
-that particular check with:
+If the other checks are allowed but policy or privacy rules prohibit the
+public DNS comparison, run:
 
 ```sh
 netdoc --public-dns "" example.com
 ```
 
-This removes only the public-DNS comparison. Other Network Doctor probes may
-still contact external reference endpoints. See
-[what Network Doctor contacts](How-Network-Doctor-Works#what-it-contacts-and-what-it-does-not)
-before running it on a restricted network.
+This disables only the public-DNS comparison. Other probes can still contact
+external reference endpoints.
 
 For more detail on what each row means, see
 [Understanding Your Diagnosis](Understanding-Your-Diagnosis#dns-the-name-did-not-resolve)
