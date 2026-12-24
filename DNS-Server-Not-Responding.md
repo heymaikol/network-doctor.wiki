@@ -236,5 +236,5 @@ For installation and your first diagnosis, start with
 [Getting Started](Getting-Started).
 
 Still stuck with a DNS problem on your home network?
-[See how Personal Network Diagnosis works](https://networkdoctor.dev/personal-network-diagnosis/).
-It’s optional written help, with no report upload or remote access.
+Requests for [Personal Network Diagnosis](https://networkdoctor.dev/personal-network-diagnosis/)
+are paused. When open, it offers optional written help, with no report upload or remote access.
