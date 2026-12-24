@@ -203,4 +203,4 @@ For installation and your first diagnosis, start with
 [Getting Started](Getting-Started). For each verdict's meaning, use
 [Understanding Your Diagnosis](Understanding-Your-Diagnosis).
 
-Still dealing with drops on your own home network? [See what a paid written diagnosis includes](https://networkdoctor.dev/personal-network-diagnosis/).
+Still dealing with drops on your own home network? Requests for a [paid written diagnosis](https://networkdoctor.dev/personal-network-diagnosis/) are paused.
