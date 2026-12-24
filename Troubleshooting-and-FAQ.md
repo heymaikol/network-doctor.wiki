@@ -415,9 +415,9 @@ and share only the smallest excerpt you’re authorized to make public. See
 [Development and Contributing](Development-and-Contributing#before-opening-an-issue)
 for help writing the issue.
 
-If you’ve tried the free checks and still need help with your own network, see
-[Personal Network Diagnosis](https://networkdoctor.dev/personal-network-diagnosis/) for
-optional paid help. For a workplace or managed network, contact your IT team
+Tried the free checks and still need help with your own network? Requests for the
+optional paid [Personal Network Diagnosis](https://networkdoctor.dev/personal-network-diagnosis/)
+service are paused. For a workplace or managed network, contact your IT team
 instead.
 
 **Already shared something sensitive on GitHub?** Revoke or rotate exposed
