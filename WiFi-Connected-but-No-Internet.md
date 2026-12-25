@@ -168,4 +168,4 @@ A later report cannot reconstruct a missed drop. Network Doctor writes it locall
 
 Find out whether it's one site, one device, or several devices. Start with the free checks above. For help reading your result, see [Understanding Your Diagnosis](Understanding-Your-Diagnosis) and [Troubleshooting and FAQ](Troubleshooting-and-FAQ). For installation and first use, see [Getting Started](Getting-Started).
 
-Tried the free steps and still stuck on your own home network? [See what the optional introductory $25 written diagnosis includes](https://networkdoctor.dev/personal-network-diagnosis/). For a workplace or managed network, contact your IT team instead.
+Tried the free steps and still stuck on your own home network? Requests for the [optional introductory $25 written diagnosis](https://networkdoctor.dev/personal-network-diagnosis/) are paused. For a workplace or managed network, contact your IT team instead.
